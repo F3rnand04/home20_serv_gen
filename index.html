@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
+      /* Variables CSS para colores */
       :root {
         --primary-color: #001688; /* Azul oscuro armonioso */
         --secondary-color: #000F5C; /* Tono más oscuro del primario */
@@ -23,11 +24,13 @@
         --gray-medium: #B0B0B0; /* Gris medio */
       }
       
+      /* Estilos generales del cuerpo y fuente */
       body {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         color: var(--dark-color);
       }
       
+      /* Estilos para el logo y texto de la barra de navegación */
       .navbar-brand {
         display: flex; /* Usar flexbox para alinear logo y texto */
         align-items: center; /* Centrar verticalmente los elementos */
@@ -57,6 +60,7 @@
         color: var(--dark-color);
       }
       
+      /* Estilos de botones primarios */
       .btn-primary {
         background-color: var(--primary-color);
         border-color: var(--primary-color);
@@ -67,6 +71,7 @@
         border-color: var(--secondary-color);
       }
       
+      /* Estilos de botones con borde blanco */
       .btn-line-white {
         color: white;
         border: 2px solid white;
@@ -83,7 +88,7 @@
         height: 60vh; /* Altura responsiva para las imágenes del carrusel */
         min-height: 500px; /* Altura mínima para pantallas pequeñas */
         max-height: 800px; /* Altura máxima para pantallas grandes */
-        background-position: center center;
+        background-position: center; /* Optimizado: 'center center' a 'center' */
         background-size: cover;
         display: flex;
         align-items: center;
@@ -126,6 +131,7 @@
         margin-bottom: 2.5rem;
       }
 
+      /* Estilos de las tarjetas de servicio */
       .card-service {
         transition: transform 0.3s;
         height: 100%;
@@ -138,6 +144,7 @@
         box-shadow: 0 10px 20px rgba(0,0,0,0.1);
       }
       
+      /* Estilos de los títulos de sección */
       .section-title {
         color: var(--secondary-color);
         position: relative;
@@ -149,12 +156,14 @@
         content: '';
         position: absolute;
         bottom: 0;
-        left: 0;
+        left: 50%; /* Centrado por defecto */
+        transform: translateX(-50%); /* Centrado por defecto */
         width: 50px;
         height: 3px;
         background-color: var(--primary-color);
       }
       
+      /* Estilos del pie de página */
       footer {
         background-color: var(--dark-color);
         color: white;
@@ -170,6 +179,7 @@
         color: white;
       }
       
+      /* Estilos de los iconos sociales */
       .social-icon {
         width: 40px;
         height: 40px;
@@ -187,6 +197,7 @@
         background-color: rgba(255,255,255,0.2);
       }
 
+      /* Botón flotante de WhatsApp */
       .whatsapp-float {
         position: fixed;
         width: 60px;
@@ -210,7 +221,7 @@
         background-color: #128C7E; /* Tono más oscuro de WhatsApp */
       }
 
-      /* Estilos específicos para las tarjetas de médicos (ahora en el modal) */
+      /* Estilos específicos para las tarjetas de médicos (en el modal) */
       .doctor-card {
         border: 1px solid var(--gray-light);
         border-radius: 0.5rem;
@@ -236,7 +247,7 @@
         font-size: 1.1rem;
       }
       .doctor-info .rating {
-        color: #FFD700; /* Gold color for stars */
+        color: #FFD700; /* Color dorado para las estrellas */
       }
       .doctor-info .contact-info a { /* Estilo para el enlace de WhatsApp del doctor */
         color: var(--dark-color);
@@ -287,21 +298,60 @@
         margin-bottom: 1rem;
       }
 
-      @media (max-width: 767.98px) { /* Para pantallas más pequeñas que 768px (Bootstrap 'md' breakpoint) */
-        .carousel-item {
-          background-image: none !important; /* Oculta la imagen de fondo */
-        }
+      /* Estilos para la nueva sección de overlay en "Sobre Nosotros" */
+      .image-overlay-container {
+        position: relative; /* Asegura que el overlay se posicione relativo a este contenedor */
+        overflow: hidden; /* Asegura que el contenido del overlay no se desborde */
+        border-radius: 0.5rem; /* Hereda el redondeo de la imagen */
       }
 
+      .image-overlay-container img {
+        display: block; /* Elimina espacio extra debajo de la imagen */
+        width: 100%;
+        height: auto;
+      }
+
+      .overlay-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        background: rgba(0, 0, 0, 0.6); /* Fondo oscuro semitransparente */
+        opacity: 0; /* Inicialmente oculto */
+        transition: opacity 0.5s ease-in-out; /* Transición suave */
+        padding: 15px; /* Espaciado interno */
+      }
+
+      .image-overlay-container:hover .overlay-content {
+        opacity: 1; /* Se muestra al pasar el ratón */
+      }
+
+      .overlay-title {
+        font-size: 2rem; /* Tamaño de fuente para el título del overlay */
+        font-weight: bold;
+        margin-bottom: 5px;
+        line-height: 1.2;
+      }
+
+      .overlay-subtitle {
+        font-size: 1.2rem; /* Tamaño de fuente para el subtítulo del overlay */
+        margin-bottom: 0;
+      }
+
+      /* Media queries para responsividad */
       @media (max-width: 768px) {
         .carousel-caption h1 {
           font-size: 2rem;
         }
         .carousel-caption p {
           font-size: 1rem;
-        }
-        .hero-banner {
-          padding: 100px 0;
         }
         
         .navbar-brand img {
@@ -314,13 +364,12 @@
         .brand-text .rif {
           font-size: 0.7rem; /* Ajuste para móviles */
         }
-        .section-title:after {
-          left: 50%;
-          transform: translateX(-50%);
+
+        .overlay-title {
+          font-size: 1.5rem; /* Ajuste para móviles */
         }
-        .text-center .section-title:after {
-          left: 50%;
-          transform: translateX(-50%);
+        .overlay-subtitle {
+          font-size: 0.9rem; /* Ajuste para móviles */
         }
       }
     </style>
@@ -555,7 +604,13 @@
       <div class="container py-5">
         <div class="row align-items-center">
           <div class="col-lg-6 mb-4 mb-lg-0">
-            <img src="https://via.placeholder.com/600x400/001688/FFFFFF?text=Nuestra+Clínica" alt="Policlínica Santa Rosa" class="img-fluid rounded shadow">
+            <div class="image-overlay-container">
+              <img src="https://i.postimg.cc/nrFNKBLD/bnr.png" alt="Policlínica Santa Rosa" class="img-fluid rounded shadow">
+              <div class="overlay-content">
+                <h3 class="overlay-title">Policlinica Santa Rosa</h3>
+                <p class="overlay-subtitle">contigo desde 1945</p>
+              </div>
+            </div>
           </div>
           <div class="col-lg-6">
             <h2 class="section-title">Sobre <span>Nosotros</span></h2>
@@ -913,7 +968,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
-      // Doctors data
+      // Datos de los médicos
       const doctorsData = [
         {
           consultorio: "1",
@@ -1104,7 +1159,7 @@
         }
       ];
 
-      // Facilities data
+      // Datos de las instalaciones
       const facilitiesData = [
         {
           name: "Fachada",
@@ -1143,7 +1198,7 @@
         }
       ];
 
-      // Surgical Packages data (New)
+      // Datos de los paquetes quirúrgicos
       const surgicalPackagesData = [
         { name: "Partos y Cesáreas", description: "Atención integral para el nacimiento, incluyendo partos naturales y cesáreas.", icon: "fas fa-baby" },
         { name: "Histerectomía", description: "Procedimiento quirúrgico para la extirpación del útero.", icon: "fas fa-female" },
@@ -1170,10 +1225,10 @@
       ];
 
 
-      // Function to render doctor cards into the modal
+      // Función para renderizar las tarjetas de médicos en el modal
       function renderDoctors(filterSpecialty = '') {
         const doctorsListContainer = document.getElementById('doctors-list-modal');
-        doctorsListContainer.innerHTML = ''; // Clear existing content
+        doctorsListContainer.innerHTML = ''; // Limpiar contenido existente
 
         const filteredDoctors = filterSpecialty
           ? doctorsData.filter(doctor => doctor.especialidad.toUpperCase() === filterSpecialty.toUpperCase())
@@ -1231,7 +1286,7 @@
           doctorsListContainer.innerHTML += doctorCardHtml;
         });
 
-        // Add event listeners for the new "Agendar Cita" buttons
+        // Añadir listeners de eventos para los nuevos botones "Agendar Cita"
         document.querySelectorAll('.schedule-doctor-btn').forEach(button => {
           button.addEventListener('click', function() {
             const doctorName = this.dataset.doctorName;
@@ -1240,14 +1295,14 @@
             document.getElementById('doctorNameAppointment').textContent = doctorName;
             document.getElementById('doctorPhoneAppointment').value = doctorPhone;
             
-            // Set min date for the calendar to today
+            // Establecer la fecha mínima del calendario a hoy
             const today = new Date();
             const year = today.getFullYear();
             const month = String(today.getMonth() + 1).padStart(2, '0');
             const day = String(today.getDate()).padStart(2, '0');
             document.getElementById('appointmentDate').min = `${year}-${month}-${day}`;
 
-            // Clear previous inputs
+            // Limpiar inputs previos
             document.getElementById('appointmentDate').value = '';
             document.getElementById('userNameAppointment').value = '';
             document.getElementById('userMessageAppointment').value = '';
@@ -1255,10 +1310,10 @@
         });
       }
 
-      // Function to populate the specialty filter dropdown within the doctors modal
+      // Función para poblar el dropdown de filtro de especialidades dentro del modal de médicos
       function populateSpecialtyFilterModal() {
         const specialtyFilter = document.getElementById('specialtyFilterModal');
-        // Clear existing options, keeping the "Mostrar Todos" option
+        // Limpiar opciones existentes, manteniendo la opción "Mostrar Todos"
         specialtyFilter.innerHTML = '<option value="">Mostrar Todos</option>';
         
         const uniqueSpecialties = [...new Set(doctorsData.map(doctor => doctor.especialidad.toUpperCase()))].sort();
@@ -1270,23 +1325,23 @@
           specialtyFilter.appendChild(option);
         });
 
-        // Add event listener for filtering
+        // Añadir listener de eventos para el filtro
         specialtyFilter.addEventListener('change', (event) => {
           renderDoctors(event.target.value);
         });
       }
 
-      // Event listener for when the doctors modal is shown
+      // Listener de eventos para cuando se muestra el modal de médicos
       const doctorsModal = document.getElementById('doctorsModal');
       doctorsModal.addEventListener('show.bs.modal', () => {
-        populateSpecialtyFilterModal(); // Populate filter every time modal is shown
-        renderDoctors(); // Render all doctors initially when modal opens
+        populateSpecialtyFilterModal(); // Poblar filtro cada vez que se muestra el modal
+        renderDoctors(); // Renderizar todos los médicos inicialmente cuando se abre el modal
       });
 
-      // Function to render facility cards into the modal
+      // Función para renderizar las tarjetas de instalaciones en el modal
       function renderFacilities() {
         const facilitiesListContainer = document.getElementById('facilities-list-modal');
-        facilitiesListContainer.innerHTML = ''; // Clear existing content
+        facilitiesListContainer.innerHTML = ''; // Limpiar contenido existente
 
         facilitiesData.forEach(facility => {
           const facilityCardHtml = `
@@ -1306,16 +1361,16 @@
         });
       }
 
-      // Event listener for when the facilities modal is shown
+      // Listener de eventos para cuando se muestra el modal de instalaciones
       const facilitiesModal = document.getElementById('facilitiesModal');
       facilitiesModal.addEventListener('show.bs.modal', () => {
-        renderFacilities(); // Render facilities when modal opens
+        renderFacilities(); // Renderizar instalaciones cuando se abre el modal
       });
 
-      // Function to render surgical package cards into the modal (New)
+      // Función para renderizar las tarjetas de paquetes quirúrgicos en el modal
       function renderSurgicalPackages() {
         const surgicalPackagesListContainer = document.getElementById('surgical-packages-list-modal');
-        surgicalPackagesListContainer.innerHTML = ''; // Clear existing content
+        surgicalPackagesListContainer.innerHTML = ''; // Limpiar contenido existente
 
         surgicalPackagesData.forEach(pkg => {
           const packageCardHtml = `
@@ -1339,7 +1394,7 @@
           surgicalPackagesListContainer.innerHTML += packageCardHtml;
         });
 
-        // Add event listeners for the new "Solicitar Presupuesto" buttons
+        // Añadir listeners de eventos para los nuevos botones "Solicitar Presupuesto"
         document.querySelectorAll('.request-quote-btn').forEach(button => {
           button.addEventListener('click', function() {
             const surgeryName = this.dataset.surgeryName;
@@ -1347,25 +1402,25 @@
             document.getElementById('surgeryNameQuote').textContent = surgeryName;
             document.getElementById('selectedSurgeryName').value = surgeryName;
 
-            // Clear previous inputs
+            // Limpiar inputs previos
             document.getElementById('patientFullName').value = '';
             document.getElementById('patientId').value = '';
             document.getElementById('patientPhone').value = '';
             document.getElementById('patientEmail').value = '';
             document.getElementById('patientAge').value = '';
             document.getElementById('patientState').value = '';
-            document.getElementById('patientAttachment').value = ''; // Clear file input
+            document.getElementById('patientAttachment').value = ''; // Limpiar input de archivo
           });
         });
       }
 
-      // Event listener for when the surgical packages modal is shown (New)
+      // Listener de eventos para cuando se muestra el modal de paquetes quirúrgicos
       const surgicalPackagesModal = document.getElementById('surgicalPackagesModal');
       surgicalPackagesModal.addEventListener('show.bs.modal', () => {
-        renderSurgicalPackages(); // Render packages when modal opens
+        renderSurgicalPackages(); // Renderizar paquetes cuando se abre el modal
       });
 
-      // Handle appointment form submission (Existing)
+      // Manejar el envío del formulario de citas
       document.getElementById('appointmentForm').addEventListener('submit', function(e) {
         e.preventDefault();
         
@@ -1375,28 +1430,28 @@
         const userName = document.getElementById('userNameAppointment').value;
         const userMessage = document.getElementById('userMessageAppointment').value;
 
-        // Basic validation for date and name
+        // Validación básica para fecha y nombre
         if (!appointmentDate || !userName) {
-            // Using a custom alert for better UX
+            // Usando una alerta personalizada para mejor UX
             showCustomAlert('Por favor, selecciona una fecha y escribe tu nombre para agendar la cita.');
             return;
         }
 
-        // Format the message for WhatsApp
+        // Formatear el mensaje para WhatsApp
         let whatsappMessage = `¡Hola Dr(a). ${doctorName}!%0A%0ASoy ${userName} y me gustaría agendar una cita.%0A%0A*Fecha Solicitada:* ${appointmentDate}`;
         if (userMessage) {
             whatsappMessage += `%0A*Mensaje Adicional:* ${userMessage}`;
         }
         whatsappMessage += `%0A%0AMuchas gracias.`;
 
-        // Open WhatsApp chat
+        // Abrir chat de WhatsApp
         if (doctorPhone) {
             window.open(`https://wa.me/58${doctorPhone}?text=${encodeURIComponent(decodeURIComponent(whatsappMessage))}`, '_blank');
         } else {
             showCustomAlert('El número de WhatsApp del doctor no está disponible.');
         }
 
-        // Close the appointment modal
+        // Cerrar el modal de citas
         const appointmentModal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
         if (appointmentModal) {
             appointmentModal.hide();
@@ -1404,7 +1459,7 @@
         this.reset();
       });
 
-      // Handle quote request form submission (New)
+      // Manejar el envío del formulario de solicitud de presupuesto
       document.getElementById('quoteRequestForm').addEventListener('submit', function(e) {
         e.preventDefault();
         
@@ -1415,15 +1470,15 @@
         const patientEmail = document.getElementById('patientEmail').value;
         const patientAge = document.getElementById('patientAge').value;
         const patientState = document.getElementById('patientState').value;
-        const patientAttachment = document.getElementById('patientAttachment').files[0]; // Get the file object
+        const patientAttachment = document.getElementById('patientAttachment').files[0]; // Obtener el objeto de archivo
 
-        // Basic validation
+        // Validación básica
         if (!patientFullName || !patientId || !patientPhone || !patientEmail || !patientAge || !patientState) {
             showCustomAlert('Por favor, completa todos los campos obligatorios para solicitar el presupuesto.');
             return;
         }
 
-        // Format the message for WhatsApp
+        // Formatear el mensaje para WhatsApp
         let whatsappMessage = `Solicitud de Presupuesto para: *${selectedSurgery}*%0A%0A`;
         whatsappMessage += `*Datos del Paciente:*%0A`;
         whatsappMessage += `Nombre Completo: ${patientFullName}%0A`;
@@ -1441,10 +1496,10 @@
         }
         whatsappMessage += `%0A%0APor favor, contactar para más detalles.`;
 
-        // Open WhatsApp chat with the main clinic number
+        // Abrir chat de WhatsApp con el número principal de la clínica
         window.open(`https://wa.me/584120373322?text=${encodeURIComponent(decodeURIComponent(whatsappMessage))}`, '_blank');
         
-        // Close the quote request modal
+        // Cerrar el modal de solicitud de presupuesto
         const quoteRequestModal = bootstrap.Modal.getInstance(document.getElementById('quoteRequestModal'));
         if (quoteRequestModal) {
             quoteRequestModal.hide();
@@ -1454,7 +1509,7 @@
       });
 
 
-      // Formulario de Contacto general submission handler (Existing)
+      // Manejador de envío del formulario de contacto general
       document.getElementById('contactForm').addEventListener('submit', function(e) {
         e.preventDefault();
         
@@ -1473,7 +1528,7 @@
         console.log('Gracias por tu mensaje. Serás redirigido a WhatsApp para completar el proceso.');
       });
       
-      // Smooth scrolling for anchor links (Existing)
+      // Smooth scrolling para enlaces de anclaje
       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
           if (this.dataset.bsToggle === 'modal') {
@@ -1495,7 +1550,7 @@
         });
       });
       
-      // Change navbar style on scroll (Existing)
+      // Cambiar estilo de la barra de navegación al hacer scroll
       window.addEventListener('scroll', function() {
         const header = document.querySelector('.header');
         if (window.scrollY > 100) {
@@ -1507,9 +1562,9 @@
         }
       });
 
-      // Custom Alert Function (Replaces window.alert)
+      // Función de alerta personalizada (reemplaza window.alert)
       function showCustomAlert(message) {
-        // Create a simple modal or message box for alerts
+        // Crear un modal o caja de mensaje simple para las alertas
         const alertModalHtml = `
           <div class="modal fade" id="customAlertModal" tabindex="-1" aria-labelledby="customAlertModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
@@ -1528,7 +1583,7 @@
             </div>
           </div>
         `;
-        // Remove any existing alert modal to prevent duplicates
+        // Eliminar cualquier modal de alerta existente para prevenir duplicados
         const existingModal = document.getElementById('customAlertModal');
         if (existingModal) {
             existingModal.remove();
@@ -1538,7 +1593,7 @@
         customAlertModal.show();
       }
 
-      // No need for carousel drag/swipe functionality as there's only one slide
+      // No se necesita funcionalidad de arrastrar/deslizar el carrusel ya que solo hay una diapositiva
     </script>
   </body>
 </html>
