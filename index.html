@@ -372,9 +372,42 @@
           font-size: 0.9rem; /* Ajuste para móviles */
         }
       }
+
+      /* Estilos para el botón de reproducción de música */
+      #music-toggle-button {
+        position: fixed;
+        bottom: 110px; /* Ajusta la posición para que no choque con el botón de WhatsApp */
+        right: 40px;
+        background-color: #6c757d; /* Color gris para el botón de música */
+        color: #FFF;
+        border-radius: 50px;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 2px 2px 3px #999;
+        z-index: 100;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      #music-toggle-button:hover {
+        background-color: #5a6268;
+      }
     </style>
   </head>
   <body>
+    <audio id="background-music" loop controls style="display:none;">
+      <source src="https://s17.aconvert.com/convert/p3r68-cdx67/zrazk-o15ly.mp3" type="audio/mpeg">
+      Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div id="music-toggle-button">
+      <i class="fas fa-play"></i>
+    </div>
+
     <a href="https://wa.me/584120373322" class="whatsapp-float" target="_blank">
       <i class="fab fa-whatsapp"></i>
     </a>
@@ -1600,6 +1633,44 @@ ${message}
         const customAlertModal = new bootstrap.Modal(document.getElementById('customAlertModal'));
         customAlertModal.show();
       }
+
+      // Lógica para el botón de reproducción de música
+      document.addEventListener('DOMContentLoaded', () => {
+        const music = document.getElementById('background-music');
+        const musicToggleButton = document.getElementById('music-toggle-button');
+        const musicIcon = musicToggleButton.querySelector('i');
+
+        // Intentar reproducir la música al cargar la página (puede ser bloqueado por el navegador)
+        music.play().catch(error => {
+          console.log("La reproducción automática de audio fue bloqueada por el navegador. El usuario debe interactuar para reproducir.", error);
+          // Si la reproducción automática falla, asegurarse de que el icono muestre "play"
+          musicIcon.classList.remove('fa-pause');
+          musicIcon.classList.add('fa-play');
+        });
+
+        musicToggleButton.addEventListener('click', () => {
+          if (music.paused) {
+            music.play();
+            musicIcon.classList.remove('fa-play');
+            musicIcon.classList.add('fa-pause');
+          } else {
+            music.pause();
+            musicIcon.classList.remove('fa-pause');
+            musicIcon.classList.add('fa-play');
+          }
+        });
+
+        // Actualizar el icono si la música se pausa o reproduce por otros medios (ej. controles del navegador si fueran visibles)
+        music.addEventListener('play', () => {
+          musicIcon.classList.remove('fa-play');
+          musicIcon.classList.add('fa-pause');
+        });
+
+        music.addEventListener('pause', () => {
+          musicIcon.classList.remove('fa-pause');
+          musicIcon.classList.add('fa-play');
+        });
+      });
 
       // No se necesita funcionalidad de arrastrar/deslizar el carrusel ya que solo hay una diapositiva
     </script>
