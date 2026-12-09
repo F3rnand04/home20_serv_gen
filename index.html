@@ -365,13 +365,78 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .service-img {
+    .service-img-wrap {
       width: 100%;
-      height: 180px;
-      object-fit: cover;
+      height: 190px;
+      overflow: hidden;
       border-radius: 8px;
       margin-bottom: 1.1rem;
       background: #0B0B0C;
+      cursor: pointer;
+    }
+    .service-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover .service-img {
+      transform: scale(1.07);
+    }
+
+    /* Interactive Service Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 11, 12, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-card {
+      background: var(--bg-light);
+      color: var(--text-primary);
+      border-radius: 14px;
+      max-width: 620px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.28s ease;
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .modal-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-body {
+      padding: 1.75rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(11, 11, 12, 0.75);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
     }
     .service-cat {
       font-size: 0.75rem;
@@ -583,62 +648,74 @@
     <div class="grid-3" id="servicesGrid">
       <div class="card service-card" data-category="construccion">
         <div>
-          <img src="assets/img/service-obra.jpg" alt="Obra Civil y Albañilería" class="service-img" loading="lazy" />
+          <div class="service-img-wrap" onclick="openServiceModal('Obra Civil y Albañilería', 'Construcción & Remodelación', 'assets/img/service-obra.jpg', 'Levantamiento de muros, frisos, nivelación de pisos, impermeabilización y remodelación integral de espacios.', 'Incluye diagnóstico estructural previo, replanteo técnico, materiales certificados y acabados limpios listos para entrega.')">
+            <img src="assets/img/service-obra.jpg" alt="Obra Civil y Albañilería" class="service-img" loading="lazy" />
+          </div>
           <span class="service-cat">Construcción & Remodelación</span>
           <h3>Obra Civil y Albañilería</h3>
           <p>Levantamiento de muros, frisos, nivelación de pisos, impermeabilización y remodelación integral de espacios.</p>
         </div>
-        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Obra Civil y Albañilería')">Cotizar</a>
+        <button type="button" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="openServiceModal('Obra Civil y Albañilería', 'Construcción & Remodelación', 'assets/img/service-obra.jpg', 'Levantamiento de muros, frisos, nivelación de pisos, impermeabilización y remodelación integral de espacios.', 'Incluye diagnóstico estructural previo, replanteo técnico, materiales certificados y acabados limpios listos para entrega.')"><i class="fa-solid fa-eye"></i> Ver</button>
       </div>
 
       <div class="card service-card" data-category="mantenimiento">
         <div>
-          <img src="assets/img/service-electricidad.jpg" alt="Electricidad e Iluminación" class="service-img" loading="lazy" />
+          <div class="service-img-wrap" onclick="openServiceModal('Electricidad e Iluminación', 'Mantenimiento Técnico', 'assets/img/service-electricidad.jpg', 'Instalación de tableros, cableado estructurado, iluminación LED comercial/residencial y corrección de fallas.', 'Ejecución bajo normativa de seguridad eléctrica, balanceo de cargas, pruebas de continuidad y etiquetado de circuitos.')">
+            <img src="assets/img/service-electricidad.jpg" alt="Electricidad e Iluminación" class="service-img" loading="lazy" />
+          </div>
           <span class="service-cat">Mantenimiento Técnico</span>
           <h3>Electricidad e Iluminación</h3>
           <p>Instalación de tableros, cableado estructurado, iluminación LED comercial/residencial y corrección de fallas.</p>
         </div>
-        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Electricidad e Iluminación')">Cotizar</a>
+        <button type="button" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="openServiceModal('Electricidad e Iluminación', 'Mantenimiento Técnico', 'assets/img/service-electricidad.jpg', 'Instalación de tableros, cableado estructurado, iluminación LED comercial/residencial y corrección de fallas.', 'Ejecución bajo normativa de seguridad eléctrica, balanceo de cargas, pruebas de continuidad y etiquetado de circuitos.')"><i class="fa-solid fa-eye"></i> Ver</button>
       </div>
 
       <div class="card service-card" data-category="mantenimiento">
         <div>
-          <img src="assets/img/service-plomeria.jpg" alt="Plomería y Sistemas Hidráulicos" class="service-img" loading="lazy" />
+          <div class="service-img-wrap" onclick="openServiceModal('Plomería y Sistemas Hidráulicos', 'Mantenimiento Técnico', 'assets/img/service-plomeria.jpg', 'Reparación de tuberías, instalación de bombas hidroneumáticas, grifería y mantenimiento preventivo.', 'Detección de fugas, calibración de presión hidráulica, reemplazo de válvulas y pruebas de hermeticidad.')">
+            <img src="assets/img/service-plomeria.jpg" alt="Plomería y Sistemas Hidráulicos" class="service-img" loading="lazy" />
+          </div>
           <span class="service-cat">Mantenimiento Técnico</span>
           <h3>Plomería y Sistemas Hidráulicos</h3>
           <p>Reparación de tuberías, instalación de bombas hidroneumáticas, grifería y mantenimiento preventivo.</p>
         </div>
-        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Plomería y Sistemas Hidráulicos')">Cotizar</a>
+        <button type="button" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="openServiceModal('Plomería y Sistemas Hidráulicos', 'Mantenimiento Técnico', 'assets/img/service-plomeria.jpg', 'Reparación de tuberías, instalación de bombas hidroneumáticas, grifería y mantenimiento preventivo.', 'Detección de fugas, calibración de presión hidráulica, reemplazo de válvulas y pruebas de hermeticidad.')"><i class="fa-solid fa-eye"></i> Ver</button>
       </div>
 
       <div class="card service-card" data-category="acabados">
         <div>
-          <img src="assets/img/service-pintura.jpg" alt="Pintura Arquitectónica" class="service-img" loading="lazy" />
+          <div class="service-img-wrap" onclick="openServiceModal('Pintura Arquitectónica', 'Acabados & Pintura', 'assets/img/service-pintura.jpg', 'Aplicación profesional en interiores, fachadas, epóxicos industriales y tratamiento de humedad.', 'Preparación de superficies, sellado de fisuras, aplicación uniforme y protección total de mobiliario y pisos.')">
+            <img src="assets/img/service-pintura.jpg" alt="Pintura Arquitectónica" class="service-img" loading="lazy" />
+          </div>
           <span class="service-cat">Acabados & Pintura</span>
           <h3>Pintura Arquitectónica</h3>
           <p>Aplicación profesional en interiores, fachadas, epóxicos industriales y tratamiento de humedad.</p>
         </div>
-        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Pintura Arquitectónica')">Cotizar</a>
+        <button type="button" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="openServiceModal('Pintura Arquitectónica', 'Acabados & Pintura', 'assets/img/service-pintura.jpg', 'Aplicación profesional en interiores, fachadas, epóxicos industriales y tratamiento de humedad.', 'Preparación de superficies, sellado de fisuras, aplicación uniforme y protección total de mobiliario y pisos.')"><i class="fa-solid fa-eye"></i> Ver</button>
       </div>
 
       <div class="card service-card" data-category="construccion">
         <div>
-          <img src="assets/img/service-drywall.jpg" alt="Drywall y Techos Rasos" class="service-img" loading="lazy" />
+          <div class="service-img-wrap" onclick="openServiceModal('Drywall y Techos Rasos', 'Construcción & Remodelación', 'assets/img/service-drywall.jpg', 'Divisiones modulares, cielorrasos acústicos, iluminación indirecta y aislamiento térmico.', 'Estructura galvanizada nivelada con láser, juntas invisibles y acabado listo para pintura.')">
+            <img src="assets/img/service-drywall.jpg" alt="Drywall y Techos Rasos" class="service-img" loading="lazy" />
+          </div>
           <span class="service-cat">Construcción & Remodelación</span>
           <h3>Drywall y Techos Rasos</h3>
           <p>Divisiones modulares, cielorrasos acústicos, iluminación indirecta y aislamiento térmico.</p>
         </div>
-        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Drywall y Techos Rasos')">Cotizar</a>
+        <button type="button" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="openServiceModal('Drywall y Techos Rasos', 'Construcción & Remodelación', 'assets/img/service-drywall.jpg', 'Divisiones modulares, cielorrasos acústicos, iluminación indirecta y aislamiento térmico.', 'Estructura galvanizada nivelada con láser, juntas invisibles y acabado listo para pintura.')"><i class="fa-solid fa-eye"></i> Ver</button>
       </div>
 
       <div class="card service-card" data-category="mantenimiento">
         <div>
-          <img src="assets/img/service-preventivo.jpg" alt="Planes Preventivos Corporativos" class="service-img" loading="lazy" />
+          <div class="service-img-wrap" onclick="openServiceModal('Planes Preventivos Corporativos', 'Mantenimiento Técnico', 'assets/img/service-preventivo.jpg', 'Contratos de mantenimiento programado para oficinas, locales comerciales e instituciones.', 'Visitas periódicas programadas, bitácora técnica de incidencias y respuesta prioritaria ante emergencias.')">
+            <img src="assets/img/service-preventivo.jpg" alt="Planes Preventivos Corporativos" class="service-img" loading="lazy" />
+          </div>
           <span class="service-cat">Mantenimiento Técnico</span>
           <h3>Planes Preventivos Corporativos</h3>
           <p>Contratos de mantenimiento programado para oficinas, locales comerciales e instituciones.</p>
         </div>
-        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Planes Preventivos Corporativos')">Cotizar</a>
+        <button type="button" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="openServiceModal('Planes Preventivos Corporativos', 'Mantenimiento Técnico', 'assets/img/service-preventivo.jpg', 'Contratos de mantenimiento programado para oficinas, locales comerciales e instituciones.', 'Visitas periódicas programadas, bitácora técnica de incidencias y respuesta prioritaria ante emergencias.')"><i class="fa-solid fa-eye"></i> Ver</button>
       </div>
     </div>
   </section>
@@ -690,6 +767,21 @@
       </div>
     </form>
   </section>
+
+  <!-- Service Detail Modal -->
+  <div class="modal-backdrop" id="serviceModal" onclick="if(event.target===this) closeServiceModal()">
+    <div class="modal-card" style="position:relative;">
+      <button class="modal-close" onclick="closeServiceModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <img id="modalImg" src="" alt="" class="modal-img" />
+      <div class="modal-body">
+        <span id="modalCat" class="service-cat"></span>
+        <h3 id="modalTitle" style="font-size:1.45rem; margin-bottom:0.6rem;"></h3>
+        <p id="modalDesc" style="color:var(--text-secondary); margin-bottom:0.75rem;"></p>
+        <p id="modalDetail" style="font-size:0.9rem; background:var(--bg-muted); padding:0.85rem; border-radius:8px; border-left:3px solid var(--accent-blue); margin-bottom:1.25rem;"></p>
+        <a href="#cotizador" id="modalQuoteBtn" class="btn btn-primary" style="width:100%;" onclick="closeServiceModal()">Solicitar Diagnóstico de este Servicio</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer>
@@ -842,6 +934,24 @@
 
     function selectService(name) {
       document.getElementById('serviceType').value = name;
+    }
+
+    function openServiceModal(title, cat, img, desc, detail) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalCat').textContent = cat;
+      document.getElementById('modalImg').src = img;
+      document.getElementById('modalImg').alt = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalDetail').textContent = detail;
+      document.getElementById('modalQuoteBtn').onclick = () => {
+        selectService(title);
+        closeServiceModal();
+      };
+      document.getElementById('serviceModal').classList.add('open');
+    }
+
+    function closeServiceModal() {
+      document.getElementById('serviceModal').classList.remove('open');
     }
 
     // Quote Form
