@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Banners | HOME 20 - Servicios Generales</title>
+  <link rel="icon" href="assets/img/logo-home20.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-dark: #0B0B0C;
+      --bg-surface: #141417;
+      --bg-light: #F8FAFC;
+      --text-primary: #0B0B0C;
+      --text-secondary: #4A5568;
+      --accent-blue: #1D4ED8;
+      --accent-blue-hover: #1E40AF;
+      --danger: #DC2626;
+      --success: #16A34A;
+      --border: #E2E8F0;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-light);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .topbar-brand img {
+      height: 36px;
+      border-radius: 6px;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--accent-blue); color: #fff; }
+    .btn-primary:hover { background: var(--accent-blue-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+    .btn-outline:hover { background: #E2E8F0; }
+    .btn-outline-light { background: transparent; border: 1px solid rgba(255,255,255,0.28); color: #fff; }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+
+    /* Auth Gate */
+    .auth-gate {
+      max-width: 400px;
+      margin: 6rem auto;
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .auth-gate h2 { margin-bottom: 0.5rem; font-size: 1.4rem; }
+    .auth-gate p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: none;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .panel h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-control:focus { outline: none; border-color: var(--accent-blue); }
+
+    .banner-list { display: flex; flex-direction: column; gap: 1rem; }
+    .banner-item {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .banner-item.inactive { opacity: 0.55; background: #F1F5F9; }
+    .banner-thumb {
+      width: 140px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #0B0B0C;
+    }
+    .banner-meta h4 { font-size: 0.98rem; margin-bottom: 0.2rem; }
+    .banner-meta p { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.35rem; }
+    .badge-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #DBEAFE;
+      color: var(--accent-blue);
+    }
+    .banner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .banner-item { grid-template-columns: 1fr; }
+      .banner-thumb { width: 100%; height: 150px; }
+      .banner-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="assets/img/logo-home20.jpg" alt="HOME 20" />
+      <span>HOME 20 · Gestor de Banners</span>
+    </div>
+    <div style="display:flex; gap:0.75rem;">
+      <a href="index.html" class="btn btn-outline-light"><i class="fa-solid fa-globe"></i> Ver Sitio Web</a>
+    </div>
+  </header>
+
+  <!-- Auth Gate -->
+  <div class="auth-gate" id="authGate">
+    <h2>Acceso Administrativo</h2>
+    <p>Ingresa la clave de acceso para gestionar los banners de HOME 20.<br><small>(Clave por defecto: <code>home20admin</code>)</small></p>
+    <div class="form-group">
+      <input type="password" id="pinInput" class="form-control" placeholder="Clave de acceso" />
+    </div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" id="loginBtn">Ingresar al Panel</button>
+    <p id="authError" style="color:var(--danger); margin-top:0.75rem; display:none;">Clave incorrecta.</p>
+  </div>
+
+  <!-- Main Admin Container -->
+  <main class="container" id="adminContainer">
+    <div class="toolbar">
+      <div>
+        <h2 style="font-size:1.5rem;">Banners del Carrusel Principal</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">Los cambios se reflejan inmediatamente en <code>index.html</code>.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn btn-outline" id="restoreBtn"><i class="fa-solid fa-rotate-left"></i> Restaurar Oficiales</button>
+        <button class="btn btn-outline" id="exportBtn"><i class="fa-solid fa-download"></i> Exportar JSON</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- Form -->
+      <div class="panel">
+        <h3 id="formTitle">Agregar / Editar Banner</h3>
+        <form id="bannerForm">
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label for="bBadge">Etiqueta superior (Badge)</label>
+            <input type="text" id="bBadge" class="form-control" placeholder="Ej. HOME 20 · Servicios Generales" required />
+          </div>
+          <div class="form-group">
+            <label for="bTitle">Título Principal</label>
+            <input type="text" id="bTitle" class="form-control" placeholder="Ej. Más que construir, transformamos espacios" required />
+          </div>
+          <div class="form-group">
+            <label for="bSubtitle">Subtítulo / Descripción</label>
+            <textarea id="bSubtitle" rows="3" class="form-control" placeholder="Descripción breve..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="bCtaText">Texto del Botón</label>
+            <input type="text" id="bCtaText" class="form-control" value="Solicitar Diagnóstico" required />
+          </div>
+          <div class="form-group">
+            <label for="bCtaLink">Enlace del Botón</label>
+            <input type="text" id="bCtaLink" class="form-control" value="#cotizador" required />
+          </div>
+          <div class="form-group">
+            <label for="bImageFile">Subir Imagen desde tu PC</label>
+            <input type="file" id="bImageFile" class="form-control" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label for="bImageUrl">O pegar URL / Ruta de Imagen</label>
+            <input type="text" id="bImageUrl" class="form-control" placeholder="assets/img/banner-1.jpg o https://..." required />
+          </div>
+
+          <div style="display:flex; gap:0.75rem; margin-top:1.25rem;">
+            <button type="submit" class="btn btn-primary" style="flex:1; justify-content:center;">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Banner
+            </button>
+            <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- List -->
+      <div class="panel">
+        <h3>Banners Configurados (<span id="bannerCount">0</span>)</h3>
+        <div class="banner-list" id="bannerList"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'home20_banners_v1';
+    const ADMIN_PASS = 'home20admin';
+
+    const DEFAULT_BANNERS = [
+      {
+        id: 'b1',
+        badge: 'HOME 20 · Servicios Generales',
+        title: 'Más que construir, transformamos espacios',
+        subtitle: 'Ejecutamos construcción, reparación y remodelación con precisión técnica, puntualidad y respaldo.',
+        ctaText: 'Escríbenos',
+        ctaLink: '#cotizador',
+        image: 'assets/img/banner-1.jpg',
+        active: true
+      },
+      {
+        id: 'b2',
+        badge: 'Nuestra Misión',
+        title: 'Soluciones técnicas claras, puntualidad y control de calidad',
+        subtitle: 'Para cada espacio residencial, comercial e institucional.',
+        ctaText: 'Conoce Más',
+        ctaLink: '#nosotros',
+        image: 'assets/img/banner-2.jpg',
+        active: true
+      },
+      {
+        id: 'b3',
+        badge: 'Nuestra Visión',
+        title: 'Referente en confiabilidad operativa',
+        subtitle: 'Consolidarnos como referente integral por la consistencia de nuestros procesos y el cumplimiento riguroso de cada acuerdo.',
+        ctaText: 'Ver Servicios',
+        ctaLink: '#servicios',
+        image: 'assets/img/banner-3.jpg',
+        active: true
+      },
+      {
+        id: 'b4',
+        badge: 'Quiénes Somos',
+        title: 'La solución técnica detrás de cada espacio',
+        subtitle: 'HOME 20 Servicios Generales: ejecución técnica ordenada, precisa y verificable.',
+        ctaText: 'Solicitar Diagnóstico',
+        ctaLink: '#cotizador',
+        image: 'assets/img/banner-4.jpg',
+        active: true
+      }
+    ];
+
+    // Auth
+    const authGate = document.getElementById('authGate');
+    const adminContainer = document.getElementById('adminContainer');
+    const pinInput = document.getElementById('pinInput');
+
+    function unlock() {
+      authGate.style.display = 'none';
+      adminContainer.style.display = 'block';
+      renderList();
+    }
+
+    if (sessionStorage.getItem('home20_admin_auth') === '1') unlock();
+
+    document.getElementById('loginBtn').onclick = () => {
+      if (pinInput.value === ADMIN_PASS) {
+        sessionStorage.setItem('home20_admin_auth', '1');
+        unlock();
+      } else {
+        document.getElementById('authError').style.display = 'block';
+      }
+    };
+
+    pinInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') document.getElementById('loginBtn').click();
+    });
+
+    // Data
+    function getBanners() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_BANNERS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_BANNERS];
+      } catch {
+        return [...DEFAULT_BANNERS];
+      }
+    }
+
+    function saveBanners(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderList();
+    }
+
+    // File upload to Base64
+    document.getElementById('bImageFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('bImageUrl').value = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Form submit
+    document.getElementById('bannerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const list = getBanners();
+      const editId = document.getElementById('editId').value;
+
+      const item = {
+        id: editId || 'b_' + Date.now(),
+        badge: document.getElementById('bBadge').value.trim(),
+        title: document.getElementById('bTitle').value.trim(),
+        subtitle: document.getElementById('bSubtitle').value.trim(),
+        ctaText: document.getElementById('bCtaText').value.trim(),
+        ctaLink: document.getElementById('bCtaLink').value.trim(),
+        image: document.getElementById('bImageUrl').value.trim(),
+        active: true
+      };
+
+      if (editId) {
+        const idx = list.findIndex(b => b.id === editId);
+        if (idx !== -1) {
+          item.active = list[idx].active;
+          list[idx] = item;
+        }
+      } else {
+        list.push(item);
+      }
+
+      saveBanners(list);
+      resetForm();
+    });
+
+    function resetForm() {
+      document.getElementById('bannerForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('formTitle').textContent = 'Agregar / Editar Banner';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    document.getElementById('cancelEditBtn').onclick = resetForm;
+
+    function editBanner(id) {
+      const list = getBanners();
+      const b = list.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('editId').value = b.id;
+      document.getElementById('bBadge').value = b.badge;
+      document.getElementById('bTitle').value = b.title;
+      document.getElementById('bSubtitle').value = b.subtitle;
+      document.getElementById('bCtaText').value = b.ctaText;
+      document.getElementById('bCtaLink').value = b.ctaLink;
+      document.getElementById('bImageUrl').value = b.image;
+      document.getElementById('formTitle').textContent = 'Editando Banner';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleActive(id) {
+      const list = getBanners();
+      const b = list.find(x => x.id === id);
+      if (b) b.active = !b.active;
+      saveBanners(list);
+    }
+
+    function deleteBanner(id) {
+      if (!confirm('¿Eliminar este banner?')) return;
+      const list = getBanners().filter(x => x.id !== id);
+      saveBanners(list);
+    }
+
+    function moveBanner(idx, dir) {
+      const list = getBanners();
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      saveBanners(list);
+    }
+
+    function renderList() {
+      const list = getBanners();
+      document.getElementById('bannerCount').textContent = list.length;
+      const container = document.getElementById('bannerList');
+      container.innerHTML = '';
+
+      list.forEach((b, idx) => {
+        const el = document.createElement('div');
+        el.className = `banner-item ${b.active === false ? 'inactive' : ''}`;
+        el.innerHTML = `
+          <img src="${b.image}" class="banner-thumb" alt="Banner" />
+          <div class="banner-meta">
+            <span class="badge-tag">${b.badge}</span>
+            <h4>${b.title}</h4>
+            <p>${b.subtitle}</p>
+            <small style="color:var(--text-secondary);">Botón: <strong>${b.ctaText}</strong> (${b.ctaLink})</small>
+          </div>
+          <div class="banner-actions">
+            <button class="btn btn-outline btn-sm" onclick="editBanner('${b.id}')"><i class="fa-solid fa-pen"></i> Editar</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleActive('${b.id}')">${b.active === false ? 'Activar' : 'Ocultar'}</button>
+            <div style="display:flex; gap:0.25rem;">
+              <button class="btn btn-outline btn-sm" onclick="moveBanner(${idx}, -1)" title="Subir"><i class="fa-solid fa-arrow-up"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="moveBanner(${idx}, 1)" title="Bajar"><i class="fa-solid fa-arrow-down"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="deleteBanner('${b.id}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    document.getElementById('restoreBtn').onclick = () => {
+      if (confirm('¿Restaurar los 4 banners oficiales de HOME 20?')) {
+        saveBanners([...DEFAULT_BANNERS]);
+      }
+    };
+
+    document.getElementById('exportBtn').onclick = () => {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(getBanners(), null, 2));
+      const a = document.createElement('a');
+      a.setAttribute('href', dataStr);
+      a.setAttribute('download', 'home20-banners.json');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+  </script>
+</body>
+</html>

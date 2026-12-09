@@ -1,1678 +1,849 @@
 <!DOCTYPE html>
-<html lang="es" dir="ltr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Policlínica Santa Rosa - Atención médica integral en Maracay, Estado Aragua. Cuidamos tu salud con profesionalismo y calidez humana." />
-    <title>Policlínica Santa Rosa | Atención Médica Integral en Maracay</title>
-    
-    <link rel="icon" href="https://via.placeholder.com/32" type="image/png" />
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <style>
-      /* Variables CSS para colores */
-      :root {
-        --primary-color: #001688; /* Azul oscuro armonioso */
-        --secondary-color: #000F5C; /* Tono más oscuro del primario */
-        --accent-color: #334D92; /* Azul medio para acentos */
-        --light-color: #F0F0F0; /* Blanco grisáceo */
-        --dark-color: #333333; /* Gris oscuro para texto */
-        --gray-light: #E0E0E0; /* Gris claro */
-        --gray-medium: #B0B0B0; /* Gris medio */
-      }
-      
-      /* Estilos generales del cuerpo y fuente */
-      body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        color: var(--dark-color);
-      }
-      
-      /* Estilos para el logo y texto de la barra de navegación */
-      .navbar-brand {
-        display: flex; /* Usar flexbox para alinear logo y texto */
-        align-items: center; /* Centrar verticalmente los elementos */
-      }
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HOME 20 - SERVICIOS GENERALES. Soluciones técnicas integrales en construcción, remodelación y mantenimiento residencial, comercial e institucional." />
+  <title>HOME 20 | Servicios Generales</title>
+  <link rel="icon" href="assets/img/logo-home20.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-dark: #0B0B0C;
+      --bg-surface: #141417;
+      --bg-light: #FFFFFF;
+      --bg-muted: #F4F5F7;
+      --text-primary: #0B0B0C;
+      --text-secondary: #4A5568;
+      --text-light: #FFFFFF;
+      --accent-blue: #1D4ED8;
+      --accent-blue-hover: #1E40AF;
+      --border-subtle: rgba(74, 85, 104, 0.2);
+      --radius: 12px;
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-      .navbar-brand img {
-        max-width: 200px;
-        max-height: 60px; /* Limita la altura máxima del logo en la navbar */
-        object-fit: contain; /* Asegura que la imagen se ajuste sin recortarse */
-        margin-right: 10px; /* Espacio entre el logo y el texto */
-      }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-      .brand-text {
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(11, 11, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0.75rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-light);
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #94A3B8;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover { color: #FFFFFF; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: var(--text-light);
+    }
+    .btn-primary:hover { background: var(--accent-blue-hover); transform: translateY(-1px); }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hero Carousel */
+    .hero {
+      position: relative;
+      margin-top: 70px;
+      height: 78vh;
+      min-height: 520px;
+      max-height: 780px;
+      background: var(--bg-dark);
+      overflow: hidden;
+    }
+
+    .slides-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 8%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide.active { opacity: 1; z-index: 2; }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11,11,12,0.88) 0%, rgba(11,11,12,0.58) 55%, rgba(11,11,12,0.25) 100%);
+      z-index: 1;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      color: var(--text-light);
+      animation: fadeUp 0.6s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-badge {
+      display: inline-block;
+      background: rgba(29, 78, 216, 0.25);
+      border: 1px solid rgba(29, 78, 216, 0.6);
+      color: #93C5FD;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .slide-content h1 {
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-content p {
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      color: #CBD5E1;
+      margin-bottom: 1.75rem;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      bottom: 2rem;
+      left: 8%;
+      right: 8%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dots { display: flex; gap: 0.5rem; }
+    .dot {
+      width: 28px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .dot.active { background: var(--accent-blue); width: 46px; }
+
+    .arrows { display: flex; gap: 0.5rem; }
+    .arrow-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(11,11,12,0.5);
+      color: #fff;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .arrow-btn:hover { background: var(--accent-blue); border-color: var(--accent-blue); }
+
+    /* Sections */
+    section { padding: 5rem 8%; }
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 3rem;
+    }
+    .section-tag {
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+    .section-header p { color: var(--text-secondary); font-size: 1.05rem; }
+
+    /* Identity & Values */
+    .bg-muted { background: var(--bg-muted); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(11, 11, 12, 0.06);
+      border-color: var(--accent-blue);
+    }
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      background: rgba(29, 78, 216, 0.1);
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    .values-bar {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .value-pill {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent-blue);
+    }
+    .value-pill strong { display: block; font-size: 0.98rem; margin-bottom: 0.25rem; }
+    .value-pill span { font-size: 0.82rem; color: #CBD5E1; }
+
+    /* Services Filter & Cards */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-light);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border-color: var(--bg-dark);
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Interactive Quote Section */
+    .quote-section {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+    .quote-section .section-header h2 { color: var(--text-light); }
+    .quote-section .section-header p { color: #CBD5E1; }
+
+    .quote-box {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-bottom: 0.45rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .form-control option { background: var(--bg-dark); color: #fff; }
+    .form-control:focus { outline: none; border-color: var(--accent-blue); }
+
+    /* Footer */
+    footer {
+      background: #070708;
+      color: #94A3B8;
+      padding: 3rem 8% 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-actions { display: none; }
+      .nav-links.open {
         display: flex;
         flex-direction: column;
-        line-height: 1.2; /* Ajusta el interlineado */
-      }
-
-      .brand-text .main-title {
-        font-weight: bold;
-        color: var(--primary-color); /* Color del título principal */
-        font-size: 1.2rem; /* Tamaño de fuente para el título */
-      }
-
-      .brand-text .rif {
-        font-size: 0.8rem; /* Tamaño de fuente pequeño para el RIF */
-        color: var(--dark-color);
-      }
-      
-      /* Estilos de botones primarios */
-      .btn-primary {
-        background-color: var(--primary-color);
-        border-color: var(--primary-color);
-      }
-      
-      .btn-primary:hover {
-        background-color: var(--secondary-color);
-        border-color: var(--secondary-color);
-      }
-      
-      /* Estilos de botones con borde blanco */
-      .btn-line-white {
-        color: white;
-        border: 2px solid white;
-        background-color: transparent;
-      }
-      
-      .btn-line-white:hover {
-        background-color: white;
-        color: var(--primary-color);
-      }
-      
-      /* Estilos para el carrusel principal */
-      .carousel-item {
-        height: 60vh; /* Altura responsiva para las imágenes del carrusel */
-        min-height: 500px; /* Altura mínima para pantallas pequeñas */
-        max-height: 800px; /* Altura máxima para pantallas grandes */
-        background-position: center; /* Optimizado: 'center center' a 'center' */
-        background-size: cover;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        position: relative; /* Necesario para el overlay */
-      }
-
-      .carousel-item::before {
-        content: '';
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.5); /* Overlay oscuro para el texto */
-        z-index: 1;
+        top: 70px; left: 0; right: 0;
+        background: var(--bg-dark);
+        padding: 1.5rem 8%;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
       }
-
-      .carousel-caption {
-        position: relative;
-        z-index: 2; /* Asegura que el texto y los botones estén sobre el overlay */
-        top: auto; /* Anula el top por defecto de Bootstrap */
-        bottom: auto; /* Anula el bottom por defecto de Bootstrap */
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100%;
-        padding: 0 15px;
-        color: white;
-      }
-
-      .carousel-caption h1 {
-        font-size: 3.5rem; /* Tamaño de fuente para el título */
-        font-weight: bold;
-        margin-bottom: 1rem;
-      }
-
-      .carousel-caption p {
-        font-size: 1.5rem; /* Tamaño de fuente para el párrafo */
-        margin-bottom: 2.5rem;
-      }
-
-      /* Estilos de las tarjetas de servicio */
-      .card-service {
-        transition: transform 0.3s;
-        height: 100%;
-        border: 1px solid var(--gray-light);
-        border-radius: 0.5rem;
-      }
-      
-      .card-service:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      }
-      
-      /* Estilos de los títulos de sección */
-      .section-title {
-        color: var(--secondary-color);
-        position: relative;
-        padding-bottom: 15px;
-        margin-bottom: 30px;
-      }
-      
-      .section-title:after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 50%; /* Centrado por defecto */
-        transform: translateX(-50%); /* Centrado por defecto */
-        width: 50px;
-        height: 3px;
-        background-color: var(--primary-color);
-      }
-      
-      /* Estilos del pie de página */
-      footer {
-        background-color: var(--dark-color);
-        color: white;
-        padding: 50px 0 20px;
-      }
-      
-      footer a {
-        color: var(--gray-medium);
-        text-decoration: none;
-      }
-      
-      footer a:hover {
-        color: white;
-      }
-      
-      /* Estilos de los iconos sociales */
-      .social-icon {
-        width: 40px;
-        height: 40px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: rgba(255,255,255,0.1);
-        border-radius: 50%;
-        margin-right: 10px;
-        color: white;
-        transition: background-color 0.3s;
-      }
-      
-      .social-icon:hover {
-        background-color: rgba(255,255,255,0.2);
-      }
-
-      /* Botón flotante de WhatsApp */
-      .whatsapp-float {
-        position: fixed;
-        width: 60px;
-        height: 60px;
-        bottom: 40px;
-        right: 40px;
-        background-color: #25d366; /* Color de WhatsApp */
-        color: #FFF;
-        border-radius: 50px;
-        text-align: center;
-        font-size: 30px;
-        box-shadow: 2px 2px 3px #999;
-        z-index: 100;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      
-      .whatsapp-float:hover {
-        color: #FFF;
-        background-color: #128C7E; /* Tono más oscuro de WhatsApp */
-      }
-
-      /* Estilos específicos para las tarjetas de médicos (en el modal) */
-      .doctor-card {
-        border: 1px solid var(--gray-light);
-        border-radius: 0.5rem;
-        transition: transform 0.3s, box-shadow 0.3s;
-      }
-      .doctor-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      }
-      .doctor-card img {
-        border-radius: 50%;
-        width: 120px;
-        height: 120px;
-        object-fit: cover;
-        border: 3px solid var(--primary-color);
-      }
-      .doctor-info p {
-        margin-bottom: 0.2rem;
-      }
-      .doctor-info .specialty {
-        font-weight: bold;
-        color: var(--secondary-color);
-        font-size: 1.1rem;
-      }
-      .doctor-info .rating {
-        color: #FFD700; /* Color dorado para las estrellas */
-      }
-      .doctor-info .contact-info a { /* Estilo para el enlace de WhatsApp del doctor */
-        color: var(--dark-color);
-        text-decoration: none;
-      }
-      .doctor-info .contact-info a:hover {
-        text-decoration: underline;
-        color: var(--primary-color);
-      }
-
-      .doctor-info .schedule {
-        font-size: 0.9rem;
-        color: var(--gray-medium);
-      }
-      .doctor-info .consultation-type {
-        font-size: 0.9rem;
-        color: var(--accent-color);
-      }
-
-      /* Estilos específicos para las tarjetas de instalaciones (en el modal) */
-      .facility-card img {
-        width: 100%;
-        height: 200px; /* Altura fija para las imágenes de instalaciones */
-        object-fit: cover;
-        border-radius: 0.5rem;
-        margin-bottom: 1rem;
-      }
-
-      /* Estilos específicos para las tarjetas de paquetes quirúrgicos (en el modal) */
-      .surgical-package-card {
-        border: 1px solid var(--gray-light);
-        border-radius: 0.5rem;
-        transition: transform 0.3s, box-shadow 0.3s;
-        height: 100%; /* Asegura que todas las tarjetas tengan la misma altura */
-      }
-      .surgical-package-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      }
-      .surgical-package-card .card-body {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between; /* Empuja el botón hacia abajo */
-      }
-      .surgical-package-card .card-icon {
-        font-size: 3.5rem; /* Tamaño del icono */
-        color: var(--primary-color);
-        margin-bottom: 1rem;
-      }
-
-      /* Estilos para la nueva sección de overlay en "Sobre Nosotros" */
-      .image-overlay-container {
-        position: relative; /* Asegura que el overlay se posicione relativo a este contenedor */
-        overflow: hidden; /* Asegura que el contenido del overlay no se desborde */
-        border-radius: 0.5rem; /* Hereda el redondeo de la imagen */
-      }
-
-      .image-overlay-container img {
-        display: block; /* Elimina espacio extra debajo de la imagen */
-        width: 100%;
+      .mobile-toggle { display: block; }
+      .hero {
         height: auto;
+        min-height: 460px;
+        padding: 4rem 0 5rem;
       }
-
-      .overlay-content {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        color: white;
-        background: rgba(0, 0, 0, 0.6); /* Fondo oscuro semitransparente */
-        opacity: 0; /* Inicialmente oculto */
-        transition: opacity 0.5s ease-in-out; /* Transición suave */
-        padding: 15px; /* Espaciado interno */
+      .slide {
+        padding: 3rem 6% 5rem;
+        background-position: center center;
       }
-
-      .image-overlay-container:hover .overlay-content {
-        opacity: 1; /* Se muestra al pasar el ratón */
+      .carousel-controls {
+        bottom: 1rem;
+        left: 6%;
+        right: 6%;
       }
+    }
+  </style>
+</head>
+<body>
 
-      .overlay-title {
-        font-size: 2rem; /* Tamaño de fuente para el título del overlay */
-        font-weight: bold;
-        margin-bottom: 5px;
-        line-height: 1.2;
-      }
-
-      .overlay-subtitle {
-        font-size: 1.2rem; /* Tamaño de fuente para el subtítulo del overlay */
-        margin-bottom: 0;
-      }
-
-      /* Media queries para responsividad */
-      @media (max-width: 768px) {
-        .carousel-caption h1 {
-          font-size: 2rem;
-        }
-        .carousel-caption p {
-          font-size: 1rem;
-        }
-        
-        .navbar-brand img {
-          max-width: 150px;
-          max-height: 45px; /* Ajuste para móviles */
-        }
-        .brand-text .main-title {
-          font-size: 1rem; /* Ajuste para móviles */
-        }
-        .brand-text .rif {
-          font-size: 0.7rem; /* Ajuste para móviles */
-        }
-
-        .overlay-title {
-          font-size: 1.5rem; /* Ajuste para móviles */
-        }
-        .overlay-subtitle {
-          font-size: 0.9rem; /* Ajuste para móviles */
-        }
-      }
-
-      /* Estilos para el botón de reproducción de música */
-      #music-toggle-button {
-        position: fixed;
-        bottom: 110px; /* Ajusta la posición para que no choque con el botón de WhatsApp */
-        right: 40px;
-        background-color: #6c757d; /* Color gris para el botón de música */
-        color: #FFF;
-        border-radius: 50px;
-        width: 60px;
-        height: 60px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        box-shadow: 2px 2px 3px #999;
-        z-index: 100;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-      }
-
-      #music-toggle-button:hover {
-        background-color: #5a6268;
-      }
-    </style>
-  </head>
-  <body>
-    <audio id="background-music" loop controls style="display:none;">
-      <source src="https://s17.aconvert.com/convert/p3r68-cdx67/zrazk-o15ly.mp3" type="audio/mpeg">
-      Tu navegador no soporta el elemento de audio.
-    </audio>
-
-    <div id="music-toggle-button">
-      <i class="fas fa-play"></i>
-    </div>
-
-    <a href="https://wa.me/584120373322" class="whatsapp-float" target="_blank">
-      <i class="fab fa-whatsapp"></i>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="brand">
+      <img src="assets/img/logo-home20.jpg" alt="HOME 20 Logo" />
+      <div class="brand-info">
+        <span class="brand-title">HOME 20</span>
+        <span class="brand-sub">Servicios Generales</span>
+      </div>
     </a>
 
-    <header id="header" class="header sticky-top">
-      <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-        <div class="container">
-          <a href="/" class="navbar-brand">
-            <img src="https://i.postimg.cc/YCdc6Wbg/logo.png" alt="Policlínica Santa Rosa" class="img-fluid" onerror="this.onerror=null;this.src='https://placehold.co/200x60/001688/FFFFFF?text=Logo+Error';">
-            <div class="brand-text">
-              <span class="main-title">Policlinica Santa Rosa C.A</span>
-              <span class="rif">Rif: J075344103</span>
-            </div>
-          </a>
-          
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          
-          <div class="collapse navbar-collapse" id="navbarMain">
-            <ul class="navbar-nav ms-auto">
-              <li class="nav-item">
-                <a href="#inicio" class="nav-link active">Inicio</a>
-              </li>
-              <li class="nav-item">
-                <a href="#servicios" class="nav-link">Servicios</a>
-              </li>
-              <li class="nav-item">
-                <a href="#especialidades" class="nav-link">Especialidades</a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#doctorsModal">Médicos</a> 
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#facilitiesModal">Instalaciones</a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#surgicalPackagesModal">Paquetes Quirúrgicos</a> </li>
-              <li class="nav-item">
-                <a href="#nosotros" class="nav-link">Nosotros</a>
-              </li>
-              <li class="nav-item">
-                <a href="#contacto" class="nav-link">Contacto</a>
-              </li>
-              <li class="nav-item ms-lg-3">
-                <a href="https://wa.me/584120373322" class="btn btn-primary" target="_blank">
-                  <i class="fab fa-whatsapp me-2"></i> WhatsApp
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
-    </header>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#cotizador">Cotizar</a></li>
+      <li><a href="admin.html" style="color: #93C5FD;"><i class="fa-solid fa-sliders"></i> Admin Banners</a></li>
+    </ul>
 
-    <section id="inicio">
-      <div id="heroCarousel" class="carousel slide carousel-fade">
-        <div class="carousel-inner">
-          <div class="carousel-item active" style="background-image: url('https://i.postimg.cc/P5Xzw63X/banners-1prs.png');">
-            <div class="carousel-caption"> <div class="row justify-content-center">
-                <div class="col-lg-8">
-                  <h1 class="display-4 fw-bold mb-4">Tu Salud, Nuestra Prioridad: Atención Integral y Cercana</h1>
-                  <p class="lead mb-5">En Policlínica Santa Rosa, cuidamos de ti y tu familia con la más alta calidad y calidez humana.</p>
-                  <div class="d-flex justify-content-center gap-3">
-                    <a href="#contacto" class="btn btn-primary btn-lg px-4">Agendar Cita</a>
-                    <a href="#servicios" class="btn btn-line-white btn-lg px-4">Nuestros Servicios</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        </div>
-    </section>
+    <div class="nav-actions">
+      <a href="admin.html" class="btn btn-outline-light"><i class="fa-solid fa-sliders"></i> Admin</a>
+      <a href="#cotizador" class="btn btn-primary">Solicitar Visita</a>
+    </div>
 
-    <section class="py-5 bg-light" id="servicios">
-      <div class="container py-5">
-        <div class="row justify-content-center mb-5">
-          <div class="col-lg-8 text-center">
-            <h2 class="section-title">Nuestros <span>Servicios</span></h2>
-            <p class="lead">Ofrecemos una amplia gama de servicios médicos para cuidar de ti y tu familia.</p>
-          </div>
-        </div>
-        
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card card-service h-100">
-              <div class="card-body text-center p-4">
-                <div class="mb-4">
-                  <i class="fas fa-procedures fa-3x text-primary"></i>
-                </div>
-                <h3 class="h4">Consultas Médicas</h3>
-                <p class="text-muted">Consulta con nuestros especialistas en diversas áreas de la medicina.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="card card-service h-100">
-              <div class="card-body text-center p-4">
-                <div class="mb-4">
-                  <i class="fas fa-flask fa-3x text-primary"></i>
-                </div>
-                <h3 class="h4">Laboratorio Clínico</h3>
-                <p class="text-muted">Análisis clínicos con tecnología de punta y resultados confiables.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="card card-service h-100">
-              <div class="card-body text-center p-4">
-                <div class="mb-4">
-                  <i class="fas fa-x-ray fa-3x text-primary"></i>
-                </div>
-                <h3 class="h4">Rayos X</h3>
-                <p class="text-muted">Servicio de radiología con equipos modernos y profesionales calificados.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="card card-service h-100">
-              <div class="card-body text-center p-4">
-                <div class="mb-4">
-                  <i class="fas fa-heartbeat fa-3x text-primary"></i>
-                </div>
-                <h3 class="h4">Cardiología</h3>
-                <p class="text-muted">Evaluación y tratamiento de enfermedades cardiovasculares.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="card card-service h-100">
-              <div class="card-body text-center p-4">
-                <div class="mb-4">
-                  <i class="fas fa-baby fa-3x text-primary"></i>
-                </div>
-                <h3 class="h4">Pediatría</h3>
-                <p class="text-muted">Atención especializada para los más pequeños de la casa.</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-4">
-            <div class="card card-service h-100">
-              <div class="card-body text-center p-4">
-                <div class="mb-4">
-                  <i class="fas fa-user-md fa-3x text-primary"></i>
-                </div>
-                <h3 class="h4">Medicina General</h3>
-                <p class="text-muted">Atención primaria para toda la familia con enfoque preventivo.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menú">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Hero Carousel (Dynamic from localStorage) -->
+  <header class="hero">
+    <div class="slides-container" id="slidesContainer"></div>
+    <div class="carousel-controls">
+      <div class="dots" id="dotsContainer"></div>
+      <div class="arrows">
+        <button class="arrow-btn" id="prevSlide" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="arrow-btn" id="nextSlide" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
-    </section>
+    </div>
+  </header>
 
-    <section class="py-5" id="especialidades">
-      <div class="container py-5">
-        <div class="row justify-content-center mb-5">
-          <div class="col-lg-8 text-center">
-            <h2 class="section-title">Nuestras <span>Especialidades</span></h2>
-            <p class="lead">Contamos con un equipo de especialistas altamente calificados en diversas áreas médicas.</p>
-          </div>
-        </div>
-        
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-              <div class="card-body p-4">
-                <h3 class="h5">Cardiología</h3>
-                <ul class="list-unstyled text-muted">
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Electrocardiograma</li>
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Ecocardiograma</li>
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Prueba de esfuerzo</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-6 col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-              <div class="card-body p-4">
-                <h3 class="h5">Ginecología</h3>
-                <ul class="list-unstyled text-muted">
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Control prenatal</li>
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Papanicolaou</li>
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Ecografía ginecológica</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-6 col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-              <div class="card-body p-4">
-                <h3 class="h5">Pediatría</h3>
-                <ul class="list-unstyled text-muted">
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Control de niño sano</li>
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Vacunación</li>
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Nutrición infantil</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-md-6 col-lg-3">
-            <div class="card border-0 shadow-sm h-100">
-              <div class="card-body p-4">
-                <h3 class="h5">Traumatología</h3>
-                <ul class="list-unstyled text-muted">
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Fracturas</li>
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Esguinces</li>
-                  <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Rehabilitación</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- Nosotros: Propósito, Misión, Visión -->
+  <section id="nosotros" class="bg-muted">
+    <div class="section-header">
+      <span class="section-tag">Identidad Corporativa</span>
+      <h2>El Cuidado Técnico detrás de cada espacio</h2>
+      <p>Garantizamos que los espacios habitables y operativos se mantengan funcionales, seguros y en óptimo estado de conservación mediante una ejecución técnica ordenada, precisa y verificable.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+        <h3>Nuestra Misión</h3>
+        <p>Ejecutar soluciones de servicios generales para clientes residenciales, comerciales e institucionales, combinando criterios técnicos claros, puntualidad operativa y control de calidad en cada intervención.</p>
       </div>
-    </section>
-
-    <section class="py-5" id="nosotros">
-      <div class="container py-5">
-        <div class="row align-items-center">
-          <div class="col-lg-6 mb-4 mb-lg-0">
-            <div class="image-overlay-container">
-              <img src="https://i.postimg.cc/hvWk5v0S/bnr.png" alt="Policlínica Santa Rosa" class="img-fluid rounded shadow">
-              <div class="overlay-content">
-                <h3 class="overlay-title">Policlìnica Santa Rosa</h3>
-                <p class="overlay-subtitle">contigo desde 1985</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <h2 class="section-title">Sobre <span>Nosotros</span></h2>
-            <p class="lead">Policlínica Santa Rosa, comprometidos con tu salud desde 1985.</p>
-            <p>Somos una institución médica ubicada en Maracay, Estado Aragua, dedicada a brindar atención médica integral con los más altos estándares de calidad y calidez humana.</p>
-            <p>Nuestro equipo de profesionales altamente calificados trabaja con vocación de servicio para ofrecerte los mejores cuidados médicos.</p>
-            <div class="d-flex align-items-center mt-4">
-              <div class="me-4">
-                <h3 class="mb-0 text-primary">35+</h3> <p class="mb-0 text-muted">Años de experiencia</p>
-              </div>
-              <div class="me-4">
-                <h3 class="mb-0 text-primary">20+</h3>
-                <p class="mb-0 text-muted">Especialistas</p>
-              </div>
-              <div>
-                <h3 class="mb-0 text-primary">1000+</h3>
-                <p class="mb-0 text-muted">Pacientes satisfechos</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-eye"></i></div>
+        <h3>Nuestra Visión</h3>
+        <p>Consolidarnos como referente de confiabilidad operativa y resolución integral en servicios generales, reconocido por la consistencia de sus procesos, el respeto a los espacios y el cumplimiento riguroso de cada acuerdo.</p>
       </div>
-    </section>
-
-    <section class="py-5 bg-light" id="contacto">
-      <div class="container py-5">
-        <div class="row justify-content-center mb-5">
-          <div class="col-lg-8 text-center">
-            <h2 class="section-title">Contáctenos</h2>
-            <p class="lead">Estamos para servirte. Agenda tu cita o consulta cualquier duda.</p>
-          </div>
-        </div>
-        
-        <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="card border-0 shadow-sm h-100">
-              <div class="card-body p-4">
-                <h3 class="h4 mb-4">Información de Contacto</h3>
-                
-                <div class="d-flex mb-4">
-                  <div class="me-3 text-primary">
-                    <i class="fas fa-map-marker-alt fa-2x"></i>
-                  </div>
-                  <div>
-                    <h4 class="h6 mb-1">Dirección</h4>
-                    <p class="mb-0">Urbanización Santa Rosa, Calle San Miguel Numero 39, Maracay, Estado Aragua</p>
-                    <a href="https://www.google.com/maps/search/Urbanizaci%C3%B3n+Santa+Rosa,+Calle+San+Miguel+Numero+39,+Maracay,+Estado+Aragua" target="_blank" class="small">Ver en Google Maps</a>
-                  </div>
-                </div>
-                
-                <div class="d-flex mb-4">
-                  <div class="me-3 text-primary">
-                    <i class="fas fa-phone-alt fa-2x"></i>
-                  </div>
-                  <div>
-                    <h4 class="h6 mb-1">Teléfonos</h4>
-                    <p class="mb-1"><a href="https://wa.me/584120373322" target="_blank">+58 412-0373322 (WhatsApp)</a></p>
-                    <p class="mb-0"><a href="https://wa.me/584127797841" target="_blank">Quejas y Reclamos</a></p>
-                  </div>
-                </div>
-                
-                <div class="d-flex mb-4">
-                  <div class="me-3 text-primary">
-                    <i class="fas fa-envelope fa-2x"></i>
-                  </div>
-                  <div>
-                    <h4 class="h6 mb-1">Correo Electrónico</h4>
-                    <p class="mb-0"><a href="mailto:PoliclinicaSantaRosa2011@gmail.com">PoliclinicaSantaRosa2011@gmail.com</a></p>
-                  </div>
-                </div>
-                
-                <div class="d-flex mb-4">
-                  <div class="me-3 text-primary">
-                    <i class="fas fa-clock fa-2x"></i>
-                  </div>
-                  <div>
-                    <h4 class="h6 mb-1">Horario de Atención Telefónica</h4>
-                    <p class="mb-1">Lunes a Sábado: 7:00 AM - 6:00 PM</p>
-                    <p class="mb-0">Domingos: 8:00 AM - 5:00 PM</p>
-                  </div>
-                </div>
-                
-                <div class="d-flex">
-                  <div class="me-3 text-primary">
-                    <i class="fas fa-share-alt fa-2x"></i>
-                  </div>
-                  <div>
-                    <h4 class="h6 mb-2">Redes Sociales</h4>
-                    <div class="d-flex">
-                      <a href="https://www.instagram.com/policlinicasantarosa.mcy?igsh=MTh0eHppYXdwbWRuOQ==" target="_blank" class="social-icon me-2">
-                        <i class="fab fa-instagram"></i>
-                      </a>
-                      <a href="https://www.facebook.com/share/15dhCNPSKy/" target="_blank" class="social-icon me-2">
-                        <i class="fab fa-facebook-f"></i>
-                      </a>
-                      <a href="https://twitter.com/" target="_blank" class="social-icon me-2">
-                        <i class="fab fa-twitter"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="col-lg-6">
-            <div class="card border-0 shadow-sm">
-              <div class="card-body p-4">
-                <h3 class="h4 mb-4">¿Eres médico o profesional en el área de la salud? ¿Te interesa formar parte de nuestro equipo? Envíanos tus datos y adjunta tu currículum.</h3>
-                <form id="contactForm">
-                  <div class="mb-3">
-                    <label for="name" class="form-label">Nombre Completo</label>
-                    <input type="text" class="form-control" id="name" required>
-                  </div>
-                  <div class="mb-3">
-                    <label for="email" class="form-label">Correo Electrónico</label>
-                    <input type="email" class="form-control" id="email" required>
-                  </div>
-                  <div class="mb-3">
-                    <label for="phone" class="form-label">Teléfono</label>
-                    <input type="tel" class="form-control" id="phone" required>
-                  </div>
-                  <div class="mb-3">
-                    <label for="subject" class="form-label">Asunto</label>
-                    <select class="form-select" id="subject" required>
-                      <option value="" selected disabled>Seleccione un asunto</option>
-                      <option value="consulta">Consulta Médica</option>
-                      <option value="cita">Agendar Cita</option>
-                      <option value="laboratorio">Exámenes de Laboratorio</option>
-                      <option value="oportunidad laboral">Oportunidad Laboral</option>
-                      <option value="otro">Otro</option>
-                    </select>
-                  </div>
-                  <div class="mb-3">
-                    <label for="message" class="form-label">Mensaje</label>
-                    <textarea class="form-control" id="message" rows="4" required></textarea>
-                  </div>
-                  <button type="submit" class="btn btn-primary w-100">Enviar Mensaje</button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-light">
-      <div class="container-fluid p-0">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.861787320092!2d-67.60456182583862!3d10.260517969188096!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e2b69411985392b%3A0x280590c609c12211!2sUrbanizaci%C3%B3n%20Santa%20Rosa%2C%20Calle%20San%20Miguel%20Numero%2039%2C%20Maracay%2C%20Estado%20Aragua!5e0!3m2!1ses!2sve!4v1716739200000!5m2!1ses!2sve" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-      </div>
-    </section>
-
-    <footer>
-      <div class="container">
-        <div class="row g-4">
-          <div class="col-md-4">
-            <img src="https://i.postimg.cc/YCdc6Wbg/logo.png" alt="Policlínica Santa Rosa" class="img-fluid mb-3" onerror="this.onerror=null;this.src='https://placehold.co/200x60/001688/FFFFFF?text=Logo+Error';">
-            <p>Brindamos atención médica integral con profesionalismo y calidez humana en Maracay, Estado Aragua.</p>
-            <p>RIF: J075344103</p>
-          </div>
-          
-          <div class="col-md-2">
-            <h5 class="mb-3">Enlaces Rápidos</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2"><a href="#inicio">Inicio</a></li>
-              <li class="mb-2"><a href="#servicios">Servicios</a></li>
-              <li class="mb-2"><a href="#especialidades">Especialidades</a></li>
-              <li class="mb-2"><a href="#" data-bs-toggle="modal" data-bs-target="#doctorsModal">Médicos</a></li> 
-              <li class="mb-2"><a href="#" data-bs-toggle="modal" data-bs-target="#facilitiesModal">Instalaciones</a></li> 
-              <li class="mb-2"><a href="#" data-bs-toggle="modal" data-bs-target="#surgicalPackagesModal">Paquetes Quirúrgicos</a></li>
-              <li class="mb-2"><a href="#nosotros">Nosotros</a></li>
-              <li class="mb-2"><a href="#contacto">Contacto</a></li>
-            </ul>
-          </div>
-          
-          <div class="col-md-3">
-            <h5 class="mb-3">Horario de Atención Telefónica</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2">Lunes a Viernes: 7:00 AM - 6:00 PM</li>
-              <li class="mb-2">Sábados: 8:00 AM - 5:00 PM</li>
-              <li class="mb-2">Domingos: 8:00 AM - 5:00 PM</li>
-              <li class="mb-2">Emergencias: 24/7</li>
-            </ul>
-          </div>
-          
-          <div class="col-md-3">
-            <h5 class="mb-3">Contacto</h5>
-            <ul class="list-unstyled">
-              <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Urbanización Santa Rosa, Calle San Miguel Numero 39</li>
-              <li class="mb-2"><i class="fas fa-phone-alt me-2"></i> <a href="https://wa.me/584120373322" target="_blank">+58 412-0373322</a></li>
-              <li class="mb-2"><i class="fas fa-envelope me-2"></i> <a href="mailto:PoliclinicaSantaRosa2011@gmail.com">PoliclinicaSantaRosa2011@gmail.com</a></li>
-            </ul>
-            <div class="d-flex mt-3">
-              <a href="https://www.instagram.com/policlinicasantarosa.mcy?igsh=MTh0eHppYXdwbWRuOQ==" target="_blank" class="social-icon me-2">
-                <i class="fab fa-instagram"></i>
-              </a>
-              <a href="https://www.facebook.com/share/15dhCNPSKy/" target="_blank" class="social-icon me-2">
-                <i class="fab fa-facebook-f"></i>
-              </a>
-              <a href="https://twitter.com/" target="_blank" class="social-icon me-2">
-                <i class="fab fa-twitter"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-        
-        <hr class="my-4">
-        
-        <div class="row">
-          <div class="col-md-6">
-            <p class="mb-0">© 2023 Policlínica Santa Rosa. Todos los derechos reservados.</p>
-          </div>
-          <div class="col-md-6 text-md-end">
-            <p class="mb-0">trabajando para ti desde hace 42 años</p>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <div class="modal fade" id="doctorsModal" tabindex="-1" aria-labelledby="doctorsModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title section-title mb-0" id="doctorsModalLabel">Nuestro <span>Equipo Médico</span></h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <div class="row justify-content-center mb-4">
-              <div class="col-md-6 col-lg-4">
-                <label for="specialtyFilterModal" class="form-label visually-hidden">Filtrar por Especialidad</label>
-                <select class="form-select" id="specialtyFilterModal" aria-label="Filtrar por Especialidad">
-                  <option value="">Mostrar Todos</option>
-                </select>
-              </div>
-            </div>
-            <div class="row g-4" id="doctors-list-modal">
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-          </div>
-        </div>
+      <div class="card">
+        <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Respaldo Técnico</h3>
+        <p>Diagnóstico previo, herramientas adecuadas, presupuestos transparentes y acabados limpios. Eliminamos retrabajos en campo.</p>
       </div>
     </div>
 
-    <div class="modal fade" id="facilitiesModal" tabindex="-1" aria-labelledby="facilitiesModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title section-title mb-0" id="facilitiesModalLabel">Nuestras <span>Instalaciones</span></h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <div class="row g-4" id="facilities-list-modal">
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-          </div>
-        </div>
+    <div class="values-bar">
+      <div class="value-pill">
+        <strong>1. Precisión Técnica</strong>
+        <span>Diagnóstico previo y medición objetiva.</span>
+      </div>
+      <div class="value-pill">
+        <strong>2. Confiabilidad</strong>
+        <span>Cumplimiento estricto de horarios y alcances.</span>
+      </div>
+      <div class="value-pill">
+        <strong>3. Integridad Operativa</strong>
+        <span>Transparencia absoluta en presupuestos.</span>
+      </div>
+      <div class="value-pill">
+        <strong>4. Capacidad de Respuesta</strong>
+        <span>Atención ágil en mantenimientos e incidencias.</span>
+      </div>
+      <div class="value-pill">
+        <strong>5. Excelencia</strong>
+        <span>Acabados limpios y orden en el sitio.</span>
       </div>
     </div>
+  </section>
 
-    <div class="modal fade" id="surgicalPackagesModal" tabindex="-1" aria-labelledby="surgicalPackagesModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title section-title mb-0" id="surgicalPackagesModalLabel">Nuestros <span>Paquetes Quirúrgicos</span></h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <div class="row g-4" id="surgical-packages-list-modal">
-              </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-          </div>
-        </div>
-      </div>
+  <!-- Servicios Interactivos -->
+  <section id="servicios">
+    <div class="section-header">
+      <span class="section-tag">Portafolio Operativo</span>
+      <h2>Soluciones Técnicas Integrales</h2>
+      <p>Filtra por área de intervención para conocer nuestros servicios especializados.</p>
     </div>
 
-    <div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="appointmentModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="appointmentModalLabel">Agendar Cita con <span id="doctorNameAppointment"></span></h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <form id="appointmentForm">
-              <input type="hidden" id="doctorPhoneAppointment">
-              <div class="mb-3">
-                <label for="appointmentDate" class="form-label">Fecha de Cita</label>
-                <input type="date" class="form-control" id="appointmentDate" required>
-              </div>
-              <div class="mb-3">
-                <label for="userNameAppointment" class="form-label">Tu Nombre</label>
-                <input type="text" class="form-control" id="userNameAppointment" required>
-              </div>
-              <div class="mb-3">
-                <label for="userMessageAppointment" class="form-label">Mensaje Adicional (opcional)</label>
-                <textarea class="form-control" id="userMessageAppointment" rows="3"></textarea>
-              </div>
-              <button type="submit" class="btn btn-success w-100">Enviar Cita por WhatsApp</button>
-            </form>
-          </div>
-        </div>
-      </div>
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="construccion">Construcción & Remodelación</button>
+      <button class="filter-btn" data-filter="mantenimiento">Mantenimiento Técnico</button>
+      <button class="filter-btn" data-filter="acabados">Acabados & Pintura</button>
     </div>
 
-    <div class="modal fade" id="quoteRequestModal" tabindex="-1" aria-labelledby="quoteRequestModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="quoteRequestModalLabel">Solicitar Presupuesto para <span id="surgeryNameQuote"></span></h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <form id="quoteRequestForm">
-              <input type="hidden" id="selectedSurgeryName">
-              <div class="mb-3">
-                <label for="patientFullName" class="form-label">Nombre Completo</label>
-                <input type="text" class="form-control" id="patientFullName" required>
-              </div>
-              <div class="mb-3">
-                <label for="patientId" class="form-label">Cédula de Identidad</label>
-                <input type="text" class="form-control" id="patientId" required>
-              </div>
-              <div class="mb-3">
-                <label for="patientPhone" class="form-label">Teléfono</label>
-                <input type="tel" class="form-control" id="patientPhone" required>
-              </div>
-              <div class="mb-3">
-                <label for="patientEmail" class="form-label">Correo Electrónico</label>
-                <input type="email" class="form-control" id="patientEmail" required>
-              </div>
-              <div class="mb-3">
-                <label for="patientAge" class="form-label">Edad</label>
-                <input type="number" class="form-control" id="patientAge" min="0" required>
-              </div>
-              <div class="mb-3">
-                <label for="patientState" class="form-label">Estado del País</label>
-                <input type="text" class="form-control" id="patientState" required>
-              </div>
-              <button type="submit" class="btn btn-primary w-100">Solicitar Presupuesto por WhatsApp</button>
-            </form>
-          </div>
+    <div class="grid-3" id="servicesGrid">
+      <div class="card service-card" data-category="construccion">
+        <div>
+          <span class="service-cat">Construcción & Remodelación</span>
+          <h3>Obra Civil y Albañilería</h3>
+          <p>Levantamiento de muros, frisos, nivelación de pisos, impermeabilización y remodelación integral de espacios.</p>
         </div>
+        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Obra Civil y Albañilería')">Cotizar</a>
+      </div>
+
+      <div class="card service-card" data-category="mantenimiento">
+        <div>
+          <span class="service-cat">Mantenimiento Técnico</span>
+          <h3>Electricidad e Iluminación</h3>
+          <p>Instalación de tableros, cableado estructurado, iluminación LED comercial/residencial y corrección de fallas.</p>
+        </div>
+        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Electricidad e Iluminación')">Cotizar</a>
+      </div>
+
+      <div class="card service-card" data-category="mantenimiento">
+        <div>
+          <span class="service-cat">Mantenimiento Técnico</span>
+          <h3>Plomería y Sistemas Hidráulicos</h3>
+          <p>Reparación de tuberías, instalación de bombas hidroneumáticas, grifería y mantenimiento preventivo.</p>
+        </div>
+        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Plomería y Sistemas Hidráulicos')">Cotizar</a>
+      </div>
+
+      <div class="card service-card" data-category="acabados">
+        <div>
+          <span class="service-cat">Acabados & Pintura</span>
+          <h3>Pintura Arquitectónica</h3>
+          <p>Aplicación profesional en interiores, fachadas, epóxicos industriales y tratamiento de humedad.</p>
+        </div>
+        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Pintura Arquitectónica')">Cotizar</a>
+      </div>
+
+      <div class="card service-card" data-category="construccion">
+        <div>
+          <span class="service-cat">Construcción & Remodelación</span>
+          <h3>Drywall y Techos Rasos</h3>
+          <p>Divisiones modulares, cielorrasos acústicos, iluminación indirecta y aislamiento térmico.</p>
+        </div>
+        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Drywall y Techos Rasos')">Cotizar</a>
+      </div>
+
+      <div class="card service-card" data-category="mantenimiento">
+        <div>
+          <span class="service-cat">Mantenimiento Técnico</span>
+          <h3>Planes Preventivos Corporativos</h3>
+          <p>Contratos de mantenimiento programado para oficinas, locales comerciales e instituciones.</p>
+        </div>
+        <a href="#cotizador" class="btn btn-primary" style="margin-top:1.25rem; width:fit-content;" onclick="selectService('Planes Preventivos Corporativos')">Cotizar</a>
       </div>
     </div>
+  </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-      // Datos de los médicos
-      const doctorsData = [
-        {
-          consultorio: "1",
-          especialidad: "NEONATOLOGIA",
-          medico: "NANCY SALAZAR",
-          telefono: "04243631597", // Número sin espacios
-          horario: "12PM/8PM",
-          contrato: "2025",
-          dias: "LUN-VIE",
-          condicion: "PRIV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Salazar"
-        },
-        {
-          consultorio: "1",
-          especialidad: "GINECO OBSTETRA",
-          medico: "NORELKIS MUÑOZ",
-          telefono: "04121234567", // Número sin espacios
-          horario: "07 AM/12/PM",
-          contrato: "2025",
-          dias: "LUN-VIE",
-          condicion: "PRIV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Muñoz"
-        },
-        {
-          consultorio: "2",
-          especialidad: "NEONATOLOGO PUERICULTOR",
-          medico: "ENRIQUE DIAZ",
-          telefono: "04143441797", // Número sin espacios
-          horario: "12PM/8PM",
-          contrato: "2025",
-          dias: "LUN-VIE",
-          condicion: "PRIV/CITA", 
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dr.+Diaz"
-        },
-        {
-          consultorio: "2",
-          especialidad: "OCUPACIONAL",
-          medico: "CHEILA MASIN",
-          telefono: "04120432121", // Número sin espacios
-          horario: "08AM/12PM",
-          contrato: "2025",
-          dias: "LUN/MIE/VIE",
-          condicion: "PRIV/CITA", 
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Masin"
-        },
-        {
-          consultorio: "2",
-          especialidad: "GINECO OBSTETRA",
-          medico: "MARIA VASQUEZ",
-          telefono: "04144601355", // Número sin espacios
-          horario: "08AM/12PM",
-          contrato: "2025",
-          dias: "MAR-JUE",
-          condicion: "PRIV/CITA", 
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Vasquez"
-        },
-        {
-          consultorio: "3",
-          especialidad: "CIRUJANO GENERAL",
-          medico: "JOSE GONZALEZ",
-          telefono: "04165439880", // Número sin espacios
-          horario: "08AM/12PM",
-          contrato: "2025",
-          dias: "LUN-VIER",
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dr.+Gonzalez"
-        },
-        {
-          consultorio: "3",
-          especialidad: "CIRUJANO PLASTICO",
-          medico: "ANGELICA RONDON",
-          telefono: "04243291592", // Número sin espacios
-          horario: "12PM/8PM",
-          contrato: "2025",
-          dias: "LUN- VER",
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Rondon"
-        },
-        {
-          consultorio: "4",
-          especialidad: "UROLOGIA",
-          medico: "HARUT KASSAWAT",
-          telefono: "04243635544", // Número sin espacios
-          horario: "08AM/05PM", 
-          contrato: "2025",
-          dias: "LUN-VIER",
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dr.+Kassawat"
-        },
-        {
-          consultorio: "5",
-          especialidad: "GINECO OBSTETRA",
-          medico: "MAURICIO DUARTE",
-          telefono: "04144596384", // Número sin espacios
-          horario: "08AM/05PM",
-          contrato: "2025",
-          dias: "LUN-VIER",
-          condicion: "PRIV/CITA", 
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dr.+Duarte"
-        },
-        {
-          consultorio: "6",
-          especialidad: "GINECO OBSTETRA", // Corregido de "OBTETRA" a "OBSTETRA"
-          medico: "KEIBY GOMEZ",
-          telefono: "04144864093", // Número sin espacios
-          horario: "07AM/12PM",
-          contrato: "2025",
-          dias: "LUN-VIE", 
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Gomez"
-        },
-        {
-          consultorio: "6",
-          especialidad: "GINECO OBSTETRA", // Corregido de "OBTETRA" a "OBSTETRA"
-          medico: "ZOLIBETH ROMERO",
-          telefono: "04125051762", // Número sin espacios
-          horario: "12PM/8PM",
-          contrato: "2025",
-          dias: "LUN-VIE", 
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Romero"
-        },
-        {
-          consultorio: "7",
-          especialidad: "GINECO OBSTETRA",
-          medico: "DENNYS AGUILERA",
-          telefono: "04145566328", // Número sin espacios
-          horario: "12PM/5PM",
-          contrato: "2025",
-          dias: "LUN-VIER",
-          condicion: "PRIV/CITA", 
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Aguilera"
-        },
-        {
-          consultorio: "8",
-          especialidad: "GINECO OBSTETRA",
-          medico: "ALCIDEZ DIAZ",
-          telefono: "04147769223", // Número sin espacios
-          horario: "08AM/05PM", 
-          contrato: "2025",
-          dias: "LUN-VIER",
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dr.+Diaz"
-        },
-        {
-          consultorio: "9",
-          especialidad: "NUTRICION",
-          medico: "JULIO CEBALLOS",
-          telefono: "04127577377", // Número sin espacios
-          horario: "12PM/8PM",
-          contrato: "2025",
-          dias: "LUN-VIER",
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dr.+Ceballos"
-        },
-        {
-          consultorio: "9",
-          especialidad: "GINECO OBSTETRA", // Corregido de "OBTETRA" a "OBSTETRA"
-          medico: "TRINA RODRIGUEZ",
-          telefono: "04144980258", // Número sin espacios
-          horario: "07AM/12PM",
-          contrato: "2025",
-          dias: "LUN-VIER",
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Rodriguez"
-        },
-        {
-          consultorio: "10",
-          especialidad: "INTERNISTA",
-          medico: "NENA ALVARADO",
-          telefono: "04243168017", // Número sin espacios
-          horario: "08AM/05PM", 
-          contrato: "2025",
-          dias: "LUN-VIER",
-          condicion: "PREV/CITA",
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Alvarado"
-        },
-        {
-          consultorio: "12",
-          especialidad: "LABORATORIO",
-          medico: "SHERLENNE MOSQUERA",
-          telefono: "04144955021", // Número sin espacios
-          horario: "07AM/5PM",
-          contrato: "2025", 
-          dias: "LUN-VIE", 
-          condicion: "PRIV/CITA", 
-          foto: "https://via.placeholder.com/150x150/001688/FFFFFF?text=Dra.+Mosquera"
-        }
-      ];
+  <!-- Cotizador Interactivo -->
+  <section id="cotizador" class="quote-section">
+    <div class="section-header">
+      <span class="section-tag" style="color:#93C5FD;">Contacto Directo</span>
+      <h2>Solicita tu Diagnóstico Técnico</h2>
+      <p>Completa los datos de tu requerimiento y genera tu solicitud directa a nuestro equipo operativo.</p>
+    </div>
 
-      // Datos de las instalaciones
-      const facilitiesData = [
-        {
-          name: "Fachada",
-          description: "La imponente fachada de Policlínica Santa Rosa, reflejo de nuestra solidez y compromiso.",
-          image: "https://via.placeholder.com/600x400/001688/FFFFFF?text=Fachada+Policlínica"
-        },
-        {
-          name: "Áreas Comunes",
-          description: "Espacios amplios y confortables diseñados para la comodidad de nuestros pacientes y sus acompañantes.",
-          image: "https://via.placeholder.com/600x400/001688/FFFFFF?text=Áreas+Comunes"
-        },
-        {
-          name: "Emergencia",
-          description: "Atención inmediata y especializada 24/7 para cualquier situación de urgencia médica.",
-          image: "https://via.placeholder.com/600x400/001688/FFFFFF?text=Emergencia"
-        },
-        {
-          name: "Laboratorio",
-          description: "Laboratorio clínico con tecnología de vanguardia para diagnósticos precisos y confiables.",
-          image: "https://via.placeholder.com/600x400/001688/FFFFFF?text=Laboratorio"
-        },
-        {
-          name: "Consultorios",
-          description: "Consultorios modernos y equipados, brindando un ambiente privado y profesional para cada consulta.",
-          image: "https://via.placeholder.com/600x400/001688/FFFFFF?text=Consultorios"
-        },
-        {
-          name: "Quirófano",
-          description: "Quirófanos de última generación, equipados para procedimientos quirúrgicos complejos con la máxima seguridad.",
-          image: "https://via.placeholder.com/600x400/001688/FFFFFF?text=Quirófano"
-        },
-        {
-          name: "Habitaciones",
-          description: "Habitaciones cómodas y tranquilas, diseñadas para una pronta recuperación y el bienestar del paciente.",
-          image: "https://via.placeholder.com/600x400/001688/FFFFFF?text=Habitaciones"
-        }
-      ];
+    <form class="quote-box" id="quoteForm">
+      <div>
+        <div class="form-group">
+          <label for="clientName">Nombre o Empresa</label>
+          <input type="text" id="clientName" class="form-control" placeholder="Ej. Residencias El Parque / Juan Pérez" required />
+        </div>
+        <div class="form-group">
+          <label for="clientSpace">Tipo de Espacio</label>
+          <select id="clientSpace" class="form-control">
+            <option value="Residencial">Residencial</option>
+            <option value="Comercial">Comercial</option>
+            <option value="Institucional">Institucional</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="serviceType">Servicio Requerido</label>
+          <select id="serviceType" class="form-control">
+            <option value="Obra Civil y Albañilería">Obra Civil y Albañilería</option>
+            <option value="Electricidad e Iluminación">Electricidad e Iluminación</option>
+            <option value="Plomería y Sistemas Hidráulicos">Plomería y Sistemas Hidráulicos</option>
+            <option value="Pintura Arquitectónica">Pintura Arquitectónica</option>
+            <option value="Drywall y Techos Rasos">Drywall y Techos Rasos</option>
+            <option value="Planes Preventivos Corporativos">Planes Preventivos Corporativos</option>
+          </select>
+        </div>
+      </div>
 
-      // Datos de los paquetes quirúrgicos
-      const surgicalPackagesData = [
-        { name: "Partos y Cesáreas", description: "Atención integral para el nacimiento, incluyendo partos naturales y cesáreas.", icon: "fas fa-baby" },
-        { name: "Histerectomía", description: "Procedimiento quirúrgico para la extirpación del útero.", icon: "fas fa-female" },
-        { name: "Extirpación de Lipomas", description: "Remoción quirúrgica de tumores benignos de grasa.", icon: "fas fa-cut" },
-        { name: "Extracciones Tumorales", description: "Cirugía para la extirpación de diversos tipos de tumores.", icon: "fas fa-disease" },
-        { name: "Cirugía de Tiroides", description: "Intervenciones quirúrgicas relacionadas con la glándula tiroides.", icon: "fas fa-lungs" },
-        { name: "Cirugía de Úlceras", description: "Tratamiento quirúrgico de úlceras gástricas o duodenales.", icon: "fas fa-stomach" },
-        { name: "Varicocele", description: "Corrección quirúrgica de venas varicosas en el escroto.", icon: "fas fa-male" },
-        { name: "Hidrocele", description: "Cirugía para la acumulación de líquido alrededor del testículo.", icon: "fas fa-male" },
-        { name: "Fimosis", description: "Circuncisión o plastia para corregir el estrechamiento del prepucio.", icon: "fas fa-child" },
-        { name: "Eventraciones / Hernias", description: "Reparación quirúrgica de hernias abdominales o eventraciones.", icon: "fas fa-lungs" },
-        { name: "Quistes (varios tipos)", description: "Extirpación quirúrgica de quistes en diversas partes del cuerpo.", icon: "fas fa-disease" },
-        { name: "Prolapsos", description: "Corrección quirúrgica de prolapsos de órganos pélvicos.", icon: "fas fa-female" },
-        { name: "Líneas de Cuerda Vocal (Línebus)", description: "Procedimientos para afecciones de las cuerdas vocales.", icon: "fas fa-microphone" },
-        { name: "Quistes Sebáceos", description: "Remoción de quistes benignos de la piel.", icon: "fas fa-user-injured" },
-        { name: "Macrocordones", description: "Cirugía para la reducción de cordones espermáticos agrandados.", icon: "fas fa-male" },
-        { name: "Lobuloplastia de Orejas", description: "Cirugía estética o reparadora del lóbulo de la oreja.", icon: "fas fa-ear" },
-        { name: "Terapia del Dolor", description: "Procedimientos quirúrgicos para el manejo del dolor crónico.", icon: "fas fa-hand-holding-medical" },
-        { name: "Cirugías de Traumatología", description: "Intervenciones por fracturas, lesiones articulares y óseas.", icon: "fas fa-bone" },
-        { name: "Cirugías de Urología", description: "Procedimientos relacionados con el sistema urinario y reproductivo masculino.", icon: "fas fa-toilet" },
-        { name: "Cirugías de Nefrología", description: "Intervenciones quirúrgicas de los riñones y vías urinarias.", icon: "fas fa-kidneys" },
-        { name: "Cirugías de Cardiología", description: "Procedimientos cardíacos y vasculares.", icon: "fas fa-heartbeat" },
-        { name: "Jornadas Especiales", description: "Programas quirúrgicos con precios especiales y atención dedicada.", icon: "fas fa-calendar-check" }
-      ];
+      <div>
+        <div class="form-group">
+          <label for="clientDetails">Descripción breve del trabajo</label>
+          <textarea id="clientDetails" rows="4" class="form-control" placeholder="Describe ubicación aproximada, urgencia y detalles clave..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.9rem;">
+          <i class="fa-solid fa-paper-plane"></i> Enviar Solicitud por Correo
+        </button>
+        <p id="quoteFeedback" style="margin-top:0.75rem; font-size:0.85rem; color:#93C5FD; display:none;"></p>
+      </div>
+    </form>
+  </section>
 
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="brand">
+        <img src="assets/img/logo-home20.jpg" alt="HOME 20 Logo" />
+        <div class="brand-info">
+          <span class="brand-title">HOME 20 - SERVICIOS GENERALES</span>
+          <span class="brand-sub">Precisión Técnica · Confiabilidad · Excelencia</span>
+        </div>
+      </div>
+      <div>
+        <a href="mailto:home20serviciosgenerales@gmail.com" style="color:#E2E8F0; text-decoration:none; font-weight:500;">
+          <i class="fa-solid fa-envelope"></i> home20serviciosgenerales@gmail.com
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HOME 20 - SERVICIOS GENERALES. Todos los derechos reservados.</span>
+      <a href="admin.html" style="color:#93C5FD; text-decoration:none;">Panel de Administración de Banners</a>
+    </div>
+  </footer>
 
-      // Función para renderizar las tarjetas de médicos en el modal
-      function renderDoctors(filterSpecialty = '') {
-        const doctorsListContainer = document.getElementById('doctors-list-modal');
-        doctorsListContainer.innerHTML = ''; // Limpiar contenido existente
+  <script>
+    const STORAGE_KEY = 'home20_banners_v1';
 
-        const filteredDoctors = filterSpecialty
-          ? doctorsData.filter(doctor => doctor.especialidad.toUpperCase() === filterSpecialty.toUpperCase())
-          : doctorsData;
-
-        if (filteredDoctors.length === 0) {
-          doctorsListContainer.innerHTML = `
-            <div class="col-12 text-center py-5">
-              <p class="lead text-muted">No se encontraron médicos para la especialidad seleccionada.</p>
-            </div>
-          `;
-          return;
-        }
-
-        filteredDoctors.forEach(doctor => {
-          const specialtyText = doctor.especialidad.toUpperCase();
-          const rawPhoneNumber = doctor.telefono ? doctor.telefono.replace(/\s/g, '') : ''; // Limpiar espacios del número
-          const formattedPhoneNumber = doctor.telefono ? `Telf.: ${doctor.telefono}` : ''; // Mantener formato para mostrar
-          const whatsappLink = rawPhoneNumber ? `https://wa.me/58${rawPhoneNumber}` : '#'; // Añadir prefijo país para Venezuela
-          
-          const horarioText = doctor.horario ? `Horario: ${doctor.horario}` : '';
-          
-          let consultationType = '';
-          if (doctor.condicion && (doctor.condicion.includes('PRIV/CITA') || doctor.condicion.includes('PREV/CITA'))) {
-            consultationType = 'CONSULTA privada - CONSULTA con cita';
-          } else {
-            consultationType = 'CONSULTA presencial - CONSULTA virtual';
-          }
-
-          const doctorCardHtml = `
-            <div class="col-md-6 col-lg-4">
-              <div class="card doctor-card h-100 text-center p-3">
-                <div class="d-flex justify-content-center mb-3">
-                  <img src="${doctor.foto}" class="img-fluid" alt="Foto de ${doctor.medico}" onerror="this.onerror=null;this.src='https://via.placeholder.com/150x150/CCCCCC/888888?text=No+Foto';">
-                </div>
-                <div class="card-body doctor-info p-0">
-                  <p class="specialty mb-1">
-                    *${specialtyText}* _VERIFICADO ✅_ <span class="rating">(cal: 5⭐)</span>
-                  </p>
-                  <h5 class="card-title mb-2">${doctor.medico}</h5>
-                  ${formattedPhoneNumber ? `<p class="contact-info mb-1"><a href="${whatsappLink}" target="_blank"><i class="fab fa-whatsapp me-1"></i> ${formattedPhoneNumber}</a></p>` : ''}
-                  ${horarioText ? `<p class="schedule mb-1">${horarioText}</p>` : ''}
-                  <p class="consultation-type">${consultationType}</p>
-                  ${doctor.consultorio ? `<p class="small text-muted">Consultorio: ${doctor.consultorio}</p>` : ''}
-                  <button type="button" class="btn btn-sm btn-outline-primary mt-2 schedule-doctor-btn" 
-                          data-bs-toggle="modal" data-bs-target="#appointmentModal" 
-                          data-doctor-name="${doctor.medico}" 
-                          data-doctor-phone="${rawPhoneNumber}">
-                    Agendar Cita
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-          doctorsListContainer.innerHTML += doctorCardHtml;
-        });
-
-        // Añadir listeners de eventos para los nuevos botones "Agendar Cita"
-        document.querySelectorAll('.schedule-doctor-btn').forEach(button => {
-          button.addEventListener('click', function() {
-            const doctorName = this.dataset.doctorName;
-            const doctorPhone = this.dataset.doctorPhone;
-            
-            document.getElementById('doctorNameAppointment').textContent = doctorName;
-            document.getElementById('doctorPhoneAppointment').value = doctorPhone;
-            
-            // Establecer la fecha mínima del calendario a hoy
-            const today = new Date();
-            const year = today.getFullYear();
-            const month = String(today.getMonth() + 1).padStart(2, '0');
-            const day = String(today.getDate()).padStart(2, '0');
-            document.getElementById('appointmentDate').min = `${year}-${month}-${day}`;
-
-            // Limpiar inputs previos
-            document.getElementById('appointmentDate').value = '';
-            document.getElementById('userNameAppointment').value = '';
-            document.getElementById('userMessageAppointment').value = '';
-          });
-        });
+    const DEFAULT_BANNERS = [
+      {
+        id: 'b1',
+        badge: 'HOME 20 · Servicios Generales',
+        title: 'Más que construir, transformamos espacios',
+        subtitle: 'Ejecutamos construcción, reparación y remodelación con precisión técnica, puntualidad y respaldo.',
+        ctaText: 'Escríbenos',
+        ctaLink: '#cotizador',
+        image: 'assets/img/banner-1.jpg',
+        active: true
+      },
+      {
+        id: 'b2',
+        badge: 'Nuestra Misión',
+        title: 'Soluciones técnicas claras, puntualidad y control de calidad',
+        subtitle: 'Para cada espacio residencial, comercial e institucional.',
+        ctaText: 'Conoce Más',
+        ctaLink: '#nosotros',
+        image: 'assets/img/banner-2.jpg',
+        active: true
+      },
+      {
+        id: 'b3',
+        badge: 'Nuestra Visión',
+        title: 'Referente en confiabilidad operativa',
+        subtitle: 'Consolidarnos como referente integral por la consistencia de nuestros procesos y el cumplimiento riguroso de cada acuerdo.',
+        ctaText: 'Ver Servicios',
+        ctaLink: '#servicios',
+        image: 'assets/img/banner-3.jpg',
+        active: true
+      },
+      {
+        id: 'b4',
+        badge: 'Quiénes Somos',
+        title: 'La solución técnica detrás de cada espacio',
+        subtitle: 'HOME 20 Servicios Generales: ejecución técnica ordenada, precisa y verificable.',
+        ctaText: 'Solicitar Diagnóstico',
+        ctaLink: '#cotizador',
+        image: 'assets/img/banner-4.jpg',
+        active: true
       }
+    ];
 
-      // Función para poblar el dropdown de filtro de especialidades dentro del modal de médicos
-      function populateSpecialtyFilterModal() {
-        const specialtyFilter = document.getElementById('specialtyFilterModal');
-        // Limpiar opciones existentes, manteniendo la opción "Mostrar Todos"
-        specialtyFilter.innerHTML = '<option value="">Mostrar Todos</option>';
-        
-        const uniqueSpecialties = [...new Set(doctorsData.map(doctor => doctor.especialidad.toUpperCase()))].sort();
-
-        uniqueSpecialties.forEach(specialty => {
-          const option = document.createElement('option');
-          option.value = specialty;
-          option.textContent = specialty;
-          specialtyFilter.appendChild(option);
-        });
-
-        // Añadir listener de eventos para el filtro
-        specialtyFilter.addEventListener('change', (event) => {
-          renderDoctors(event.target.value);
-        });
+    function loadBanners() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_BANNERS;
+        const parsed = JSON.parse(raw);
+        const active = Array.isArray(parsed) ? parsed.filter(b => b.active !== false) : [];
+        return active.length > 0 ? active : DEFAULT_BANNERS;
+      } catch {
+        return DEFAULT_BANNERS;
       }
+    }
 
-      // Listener de eventos para cuando se muestra el modal de médicos
-      const doctorsModal = document.getElementById('doctorsModal');
-      doctorsModal.addEventListener('show.bs.modal', () => {
-        populateSpecialtyFilterModal(); // Poblar filtro cada vez que se muestra el modal
-        renderDoctors(); // Renderizar todos los médicos inicialmente cuando se abre el modal
-      });
+    let banners = loadBanners();
+    let currentIndex = 0;
+    let slideInterval;
 
-      // Función para renderizar las tarjetas de instalaciones en el modal
-      function renderFacilities() {
-        const facilitiesListContainer = document.getElementById('facilities-list-modal');
-        facilitiesListContainer.innerHTML = ''; // Limpiar contenido existente
+    const slidesContainer = document.getElementById('slidesContainer');
+    const dotsContainer = document.getElementById('dotsContainer');
 
-        facilitiesData.forEach(facility => {
-          const facilityCardHtml = `
-            <div class="col-md-6 col-lg-4">
-              <div class="card h-100 text-center p-3 facility-card">
-                <div class="d-flex justify-content-center mb-3">
-                  <img src="${facility.image}" class="img-fluid rounded" alt="${facility.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/600x400/CCCCCC/888888?text=No+Imagen';">
-                </div>
-                <div class="card-body p-0">
-                  <h5 class="card-title mb-2">${facility.name}</h5>
-                  <p class="card-text text-muted">${facility.description}</p>
-                </div>
-              </div>
-            </div>
-          `;
-          facilitiesListContainer.innerHTML += facilityCardHtml;
-        });
-      }
+    function renderCarousel() {
+      slidesContainer.innerHTML = '';
+      dotsContainer.innerHTML = '';
 
-      // Listener de eventos para cuando se muestra el modal de instalaciones
-      const facilitiesModal = document.getElementById('facilitiesModal');
-      facilitiesModal.addEventListener('show.bs.modal', () => {
-        renderFacilities(); // Renderizar instalaciones cuando se abre el modal
-      });
-
-      // Función para renderizar las tarjetas de paquetes quirúrgicos en el modal
-      function renderSurgicalPackages() {
-        const surgicalPackagesListContainer = document.getElementById('surgical-packages-list-modal');
-        surgicalPackagesListContainer.innerHTML = ''; // Limpiar contenido existente
-
-        surgicalPackagesData.forEach(pkg => {
-          const packageCardHtml = `
-            <div class="col-md-6 col-lg-4">
-              <div class="card surgical-package-card h-100 text-center p-3">
-                <div class="card-body">
-                  <div class="mb-3">
-                    <i class="${pkg.icon} card-icon"></i>
-                  </div>
-                  <h5 class="card-title mb-2">${pkg.name}</h5>
-                  <p class="card-text text-muted">${pkg.description}</p>
-                  <button type="button" class="btn btn-primary mt-auto request-quote-btn" 
-                          data-bs-toggle="modal" data-bs-target="#quoteRequestModal" 
-                          data-surgery-name="${pkg.name}">
-                    Solicitar Presupuesto
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-          surgicalPackagesListContainer.innerHTML += packageCardHtml;
-        });
-
-        // Añadir listeners de eventos para los nuevos botones "Solicitar Presupuesto"
-        document.querySelectorAll('.request-quote-btn').forEach(button => {
-          button.addEventListener('click', function() {
-            const surgeryName = this.dataset.surgeryName;
-            
-            document.getElementById('surgeryNameQuote').textContent = surgeryName;
-            document.getElementById('selectedSurgeryName').value = surgeryName;
-
-            // Limpiar inputs previos
-            document.getElementById('patientFullName').value = '';
-            document.getElementById('patientId').value = '';
-            document.getElementById('patientPhone').value = '';
-            document.getElementById('patientEmail').value = '';
-            document.getElementById('patientAge').value = '';
-            document.getElementById('patientState').value = '';
-            // Se ha eliminado la limpieza del input de archivo
-          });
-        });
-      }
-
-      // Listener de eventos para cuando se muestra el modal de paquetes quirúrgicos
-      const surgicalPackagesModal = document.getElementById('surgicalPackagesModal');
-      surgicalPackagesModal.addEventListener('show.bs.modal', () => {
-        renderSurgicalPackages(); // Renderizar paquetes cuando se abre el modal
-      });
-
-      // Manejar el envío del formulario de citas
-      document.getElementById('appointmentForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const doctorName = document.getElementById('doctorNameAppointment').textContent;
-        const doctorPhone = document.getElementById('doctorPhoneAppointment').value;
-        const appointmentDate = document.getElementById('appointmentDate').value;
-        const userName = document.getElementById('userNameAppointment').value;
-        const userMessage = document.getElementById('userMessageAppointment').value;
-
-        // Validación básica para fecha y nombre
-        if (!appointmentDate || !userName) {
-            // Usando una alerta personalizada para mejor UX
-            showCustomAlert('Por favor, selecciona una fecha y escribe tu nombre para agendar la cita.');
-            return;
-        }
-
-        // Formatear el mensaje para WhatsApp
-        let whatsappMessage = `¡Hola Dr(a). ${doctorName}!%0A%0ASoy ${userName} y me gustaría agendar una cita.%0A%0A*Fecha Solicitada:* ${appointmentDate}`;
-        if (userMessage) {
-            whatsappMessage += `%0A*Mensaje Adicional:* ${userMessage}`;
-        }
-        whatsappMessage += `%0A%0AMuchas gracias.`;
-
-        // Abrir chat de WhatsApp
-        if (doctorPhone) {
-            window.open(`https://wa.me/58${doctorPhone}?text=${encodeURIComponent(decodeURIComponent(whatsappMessage))}`, '_blank');
-        } else {
-            showCustomAlert('El número de WhatsApp del doctor no está disponible.');
-        }
-
-        // Cerrar el modal de citas
-        const appointmentModal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
-        if (appointmentModal) {
-            appointmentModal.hide();
-        }
-        this.reset();
-      });
-
-      // Manejar el envío del formulario de solicitud de presupuesto
-      document.getElementById('quoteRequestForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const selectedSurgery = document.getElementById('selectedSurgeryName').value;
-        const patientFullName = document.getElementById('patientFullName').value;
-        const patientId = document.getElementById('patientId').value;
-        const patientPhone = document.getElementById('patientPhone').value;
-        const patientEmail = document.getElementById('patientEmail').value;
-        const patientAge = document.getElementById('patientAge').value;
-        const patientState = document.getElementById('patientState').value;
-        // Se ha eliminado la referencia a patientAttachment
-
-        // Validación básica
-        if (!patientFullName || !patientId || !patientPhone || !patientEmail || !patientAge || !patientState) {
-            showCustomAlert('Por favor, completa todos los campos obligatorios para solicitar el presupuesto.');
-            return;
-        }
-
-        // Formatear el mensaje para WhatsApp
-        let whatsappMessage = `Solicitud de Presupuesto para: *${selectedSurgery}*%0A%0A`;
-        whatsappMessage += `*Datos del Paciente:*%0A`;
-        whatsappMessage += `Nombre Completo: ${patientFullName}%0A`;
-        whatsappMessage += `Cédula de Identidad: ${patientId}%0A`;
-        whatsappMessage += `Teléfono: ${patientPhone}%0A`;
-        whatsappMessage += `Correo Electrónico: ${patientEmail}%0A`;
-        whatsappMessage += `Edad: ${patientAge}%0A`;
-        whatsappMessage += `Estado del País: ${patientState}%0A`;
-        
-        whatsappMessage += `%0A*No se adjuntó ningún archivo.*`; // Mensaje actualizado
-        whatsappMessage += `%0A%0APor favor, contactar para más detalles.`;
-
-        // Abrir chat de WhatsApp con el número principal de la clínica
-        window.open(`https://wa.me/584120373322?text=${encodeURIComponent(decodeURIComponent(whatsappMessage))}`, '_blank');
-        
-        // Cerrar el modal de solicitud de presupuesto
-        const quoteRequestModal = bootstrap.Modal.getInstance(document.getElementById('quoteRequestModal'));
-        if (quoteRequestModal) {
-            quoteRequestModal.hide();
-        }
-        this.reset();
-        console.log('Solicitud de presupuesto enviada a WhatsApp.');
-      });
-
-      // Se ha eliminado la variable global selectedContactFiles
-      // Se han eliminado los elementos del DOM para el manejo de archivos adjuntos en el formulario de contacto (attachmentInput, selectedFilesDisplay)
-      // Se ha eliminado el Listener para cuando se seleccionan archivos en el input de adjuntos
-
-      // Manejador de envío del formulario de contacto general
-      document.getElementById('contactForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const phone = document.getElementById('phone').value;
-        const subject = document.getElementById('subject').value;
-        const message = document.getElementById('message').value;
-
-        // Construir el cuerpo del correo electrónico para el mailto
-        const emailSubject = encodeURIComponent(`Mensaje de Contacto - ${subject}`);
-        let emailBody = `
-Nuevo mensaje de contacto desde la web de Policlínica Santa Rosa:
-
-Nombre: ${name}
-Email: ${email}
-Teléfono: ${phone}
-Asunto: ${subject}
-Mensaje:
-${message}
-        `;
-        
-        // Abrir el cliente de correo predeterminado para el texto del formulario
-        window.open(`mailto:PoliclinicaSantaRosa2011@gmail.com?subject=${emailSubject}&body=${encodeURIComponent(emailBody)}`, '_blank');
-        
-        showCustomAlert('Gracias por tu mensaje. Se abrirá tu cliente de correo para completar el envío.');
-
-        this.reset();
-        // Se ha eliminado la limpieza de la lista de archivos y el display de archivos
-      });
-      
-      // Smooth scrolling para enlaces de anclaje
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          if (this.dataset.bsToggle === 'modal') {
-            return;
-          }
-
-          e.preventDefault();
-          
-          const targetId = this.getAttribute('href');
-          if (targetId === '#') return;
-          
-          const targetElement = document.querySelector(targetId);
-          if (targetElement) {
-            window.scrollTo({
-              top: targetElement.offsetTop - 70, 
-              behavior: 'smooth'
-            });
-          }
-        });
-      });
-      
-      // Cambiar estilo de la barra de navegación al hacer scroll
-      window.addEventListener('scroll', function() {
-        const header = document.querySelector('.header');
-        if (window.scrollY > 100) {
-          header.classList.add('shadow-sm');
-          header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-        } else {
-          header.classList.remove('shadow-sm');
-          header.style.backgroundColor = 'white';
-        }
-      });
-
-      // Función de alerta personalizada (reemplaza window.alert)
-      function showCustomAlert(message) {
-        // Crear un modal o caja de mensaje simple para las alertas
-        const alertModalHtml = `
-          <div class="modal fade" id="customAlertModal" tabindex="-1" aria-labelledby="customAlertModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="customAlertModalLabel">Atención</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                  <p>${message}</p>
-                </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
-                </div>
-              </div>
-            </div>
+      banners.forEach((b, idx) => {
+        const slide = document.createElement('div');
+        slide.className = `slide ${idx === currentIndex ? 'active' : ''}`;
+        slide.style.backgroundImage = `url('${b.image}')`;
+        slide.innerHTML = `
+          <div class="slide-content">
+            <span class="slide-badge">${b.badge || 'HOME 20'}</span>
+            <h1>${b.title}</h1>
+            <p>${b.subtitle}</p>
+            <a href="${b.ctaLink || '#cotizador'}" class="btn btn-primary">${b.ctaText || 'Contactar'} <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         `;
-        // Eliminar cualquier modal de alerta existente para prevenir duplicados
-        const existingModal = document.getElementById('customAlertModal');
-        if (existingModal) {
-            existingModal.remove();
-        }
-        document.body.insertAdjacentHTML('beforeend', alertModalHtml);
-        const customAlertModal = new bootstrap.Modal(document.getElementById('customAlertModal'));
-        customAlertModal.show();
-      }
+        slidesContainer.appendChild(slide);
 
-      // Lógica para el botón de reproducción de música
-      document.addEventListener('DOMContentLoaded', () => {
-        const music = document.getElementById('background-music');
-        const musicToggleButton = document.getElementById('music-toggle-button');
-        const musicIcon = musicToggleButton.querySelector('i');
+        const dot = document.createElement('div');
+        dot.className = `dot ${idx === currentIndex ? 'active' : ''}`;
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+    }
 
-        // Intentar reproducir la música al cargar la página (puede ser bloqueado por el navegador)
-        music.play().catch(error => {
-          console.log("La reproducción automática de audio fue bloqueada por el navegador. El usuario debe interactuar para reproducir.", error);
-          // Si la reproducción automática falla, asegurarse de que el icono muestre "play"
-          musicIcon.classList.remove('fa-pause');
-          musicIcon.classList.add('fa-play');
-        });
+    function goToSlide(idx) {
+      currentIndex = (idx + banners.length) % banners.length;
+      renderCarousel();
+      resetTimer();
+    }
 
-        musicToggleButton.addEventListener('click', () => {
-          if (music.paused) {
-            music.play();
-            musicIcon.classList.remove('fa-play');
-            musicIcon.classList.add('fa-pause');
-          } else {
-            music.pause();
-            musicIcon.classList.remove('fa-pause');
-            musicIcon.classList.add('fa-play');
-          }
-        });
+    function resetTimer() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => goToSlide(currentIndex + 1), 6000);
+    }
 
-        // Actualizar el icono si la música se pausa o reproduce por otros medios (ej. controles del navegador si fueran visibles)
-        music.addEventListener('play', () => {
-          musicIcon.classList.remove('fa-play');
-          musicIcon.classList.add('fa-pause');
-        });
+    document.getElementById('prevSlide').onclick = () => goToSlide(currentIndex - 1);
+    document.getElementById('nextSlide').onclick = () => goToSlide(currentIndex + 1);
 
-        music.addEventListener('pause', () => {
-          musicIcon.classList.remove('fa-pause');
-          musicIcon.classList.add('fa-play');
+    renderCarousel();
+    resetTimer();
+
+    // Mobile Menu
+    document.getElementById('mobileToggle').onclick = () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    };
+
+    // Services Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        serviceCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
         });
       });
+    });
 
-      // No se necesita funcionalidad de arrastrar/deslizar el carrusel ya que solo hay una diapositiva
-    </script>
-  </body>
+    function selectService(name) {
+      document.getElementById('serviceType').value = name;
+    }
+
+    // Quote Form
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const space = document.getElementById('clientSpace').value;
+      const service = document.getElementById('serviceType').value;
+      const details = document.getElementById('clientDetails').value.trim();
+
+      const subject = encodeURIComponent(`Solicitud de Cotización: ${service} - ${name}`);
+      const body = encodeURIComponent(`Cliente/Empresa: ${name}\nTipo de Espacio: ${space}\nServicio: ${service}\n\nDetalles:\n${details}`);
+      window.location.href = `mailto:home20serviciosgenerales@gmail.com?subject=${subject}&body=${body}`;
+
+      const fb = document.getElementById('quoteFeedback');
+      fb.textContent = 'Abriendo tu cliente de correo para enviar la solicitud a home20serviciosgenerales@gmail.com...';
+      fb.style.display = 'block';
+    });
+  </script>
+</body>
 </html>
